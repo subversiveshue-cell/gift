@@ -196,6 +196,10 @@ button { font: inherit; color: inherit; }
 .btn:active { transform: translateY(1px); }
 .btn-snow { background: linear-gradient(180deg, #fffafd, #f7e6f2); color: #3a2a72; box-shadow: 0 12px 30px -10px rgba(255, 150, 175, .75), 0 0 0 1px rgba(255, 255, 255, .4) inset; }
 .btn-snow:hover { box-shadow: 0 16px 36px -10px rgba(255, 150, 175, .95); }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+@media (min-width: 900px) { .hero-cta { justify-content: flex-start; } }
+.btn-sky { border: 1.5px solid rgba(255, 255, 255, .8); background: rgba(40, 28, 100, .45); color: #fff; backdrop-filter: blur(4px); }
+.btn-sky:hover { background: rgba(40, 28, 100, .65); }
 .btn-go { background: linear-gradient(180deg, var(--berry-hi), var(--berry)); color: var(--on-berry); box-shadow: 0 10px 26px -10px rgba(229, 84, 107, .9); }
 .btn-go:hover { box-shadow: 0 14px 32px -8px rgba(229, 84, 107, 1); }
 .btn-ghost { border-color: var(--line); background: rgba(255, 255, 255, .04); color: var(--text); }
@@ -636,7 +640,7 @@ select option { background: var(--field); color: var(--text); }
 .btn-del.armed { background: var(--berry); color: var(--on-berry); }
 .btn-del::after { display: none; }
 .sheet .btn { min-height: 48px; padding: 0 22px; }
-.card, #tl, #pairsBox, #wanted { scroll-margin-top: 78px; }
+.card, #tl, #pairsBox, #stageBox, #wanted { scroll-margin-top: 78px; }
 
 /* ══ 通緝：截止了還沒填的人 ═══════════════════════════════════ */
 .wanted { padding-block: 10px 6px; }
@@ -800,7 +804,7 @@ select option { background: var(--field); color: var(--text); }
             </div>
             <p class="cd-status" id="cdStatus" hidden></p>
           </div>
-          <div class="hero-cta"><button type="button" class="btn btn-snow" id="ctaStart">開始出題</button></div>
+          <div class="hero-cta"><button type="button" class="btn btn-snow" id="ctaStart">開始出題</button><button type="button" class="btn btn-sky" id="ctaStage" hidden>🎤 上台抽人</button></div>
         </div>
       </div>
     </div>
@@ -2163,9 +2167,14 @@ select option { background: var(--field); color: var(--text); }
   }
 
   // 主視覺的大按鈕：跟著目前的頁面和狀態換字、換去處
+  function syncStageCta() {                       // 抽完籤、而且在「出題」頁才出現的「上台抽人」捷徑
+    $('#ctaStage').hidden = state.page === 'schedule' || !stagePool().length;
+  }
+
   function updateCta() {
     const b = state.board;
     const btn = $('#ctaStart');
+    syncStageCta();
     if (state.page === 'schedule') { btn.textContent = '我要排行程'; return; }
     if (b && b.drawn) btn.textContent = state.code ? '看我抽到的題目' : '查我抽到的題目';
     else if (wantedNames().length) btn.textContent = '看通緝名單';
@@ -2280,6 +2289,7 @@ select option { background: var(--field); color: var(--text); }
     const box = $('#stageBox');
     const pool = stagePool();
     box.hidden = !pool.length;
+    syncStageCta();
     if (!pool.length) return;
     const done = stageDone(pool), left = pool.filter(function (n) { return done.indexOf(n) < 0; });
     const now = $('#stageNow');
@@ -2858,6 +2868,10 @@ select option { background: var(--field); color: var(--text); }
     $('#ctaStart').addEventListener('click', function () {
       const target = state.page === 'schedule' ? $('#tl') : wantedNames().length ? $('#wanted') : $('main .card');
       if (target) target.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    });
+    $('#ctaStage').addEventListener('click', function () {
+      const box = $('#stageBox');
+      if (!box.hidden) box.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
     });
     $$('#pageSeg [data-page]').forEach(function (btn) {
       btn.addEventListener('click', function () { showPage(btn.dataset.page); });
