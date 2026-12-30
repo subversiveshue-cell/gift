@@ -107,7 +107,7 @@ const FIELDS = ['nick', 'puzzle', 'h1', 'h2', 'h3'];
 // 密碼用的字元：拿掉容易看錯的 0O 1IL 2Z 5S 8B 6G V
 const CODE_ALPHABET = 'ACDEFHJKMNPQRTUWXY34679';
 const CODE_LENGTH = 6;
-const LIMITS = { nick: 20, puzzle: 12, hint: 40, code: 12, sched: 80, schedSlot: 8, schedTotal: 500, map: 300 };
+const LIMITS = { nick: 20, puzzle: 12, hint: 40, code: 12, sched: 120, schedSlot: 8, schedTotal: 500, map: 300 };
 
 
 /* ── 網頁入口 ─────────────────────────────── */
@@ -970,7 +970,7 @@ function validateSlot_(cfg, p) {
   p = p || {};
   const nick = clean_(p.nick, LIMITS.nick);
   if (!nick) throw userError_('請填暱稱，大家才知道是誰排的。');
-  const text = clean_(p.text, LIMITS.sched);
+  const text = cleanLines_(p.text, LIMITS.sched);
   if (!text) throw userError_('請寫下要做什麼。');
   const key = normDay_(p.day);
   const day = cfg.days.filter(function (d) { return d.key === key; })[0];
@@ -1236,6 +1236,17 @@ function clean_(v, max) {
     return c < 32 || (c >= 127 && c < 160) || c === 8232 || c === 8233 ? ' ' : ch;
   }).join('').replace(/\s+/g, ' ').trim();
   return Array.from(s).slice(0, max).join('');
+}
+
+// 跟 clean_ 一樣，但保留換行：每行各自整理空白、去掉空行、最多 6 行。行程用「第一行標題＋下面幾行重點」
+function cleanLines_(v, max) {
+  const lines = String(v == null ? '' : v).replace(/\r\n?/g, '\n').split('\n').map(function (line) {
+    return Array.from(line).map(function (ch) {
+      const c = ch.charCodeAt(0);
+      return c < 32 || (c >= 127 && c < 160) || c === 8232 || c === 8233 ? ' ' : ch;
+    }).join('').replace(/\s+/g, ' ').trim();
+  }).filter(Boolean).slice(0, 6);
+  return Array.from(lines.join('\n')).slice(0, max).join('');
 }
 
 function toInt_(v, min, max) {
