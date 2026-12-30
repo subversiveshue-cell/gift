@@ -1086,7 +1086,7 @@ select option { background: var(--field); color: var(--text); }
       <div><h3>每日安排</h3><p>DAILY PLAN・TIMETABLE</p></div>
       <span class="plan-count" id="planCount"></span>
     </div>
-    <p class="sched-intro">點「空檔」的時間就能排行程，可以選開始和結束、附上 Google 地圖連結。自己排的可以改、可以刪。</p>
+    <p class="sched-intro">點「空檔」的時間就能排行程，可以選開始和結束、附上 Google 地圖連結。自己排的可以改、可以刪；主揪排好的「共用行程」大家都能改、能刪。</p>
     <div class="range-bar" id="rangeBar" role="group" aria-label="只看某個時段">
       <span>只看</span>
       <select id="rgFrom" aria-label="從幾點開始看"></select>
@@ -1098,7 +1098,7 @@ select option { background: var(--field); color: var(--text); }
     <p class="sched-sync"><span id="schedSync">載入中…</span><button type="button" class="link-btn" id="schedRefresh">重新整理</button></p>
   </section>
   <footer class="foot wrap">
-    時間以整點為單位，例如 15:00–17:00。自己排的可以改、可以刪（要用排的時候那支手機或瀏覽器）。<br>「主揪提醒」是民宿須知裡的重點，不能改。
+    時間以整點為單位，例如 15:00–17:00。自己排的可以改、可以刪（要用排的時候那支手機或瀏覽器）；主揪排好的共用行程，每個人都能改、能刪。<br>「主揪提醒」是民宿須知裡的重點，不能改。
   </footer>
 </div>
 
@@ -1282,7 +1282,7 @@ select option { background: var(--field); color: var(--text); }
     const schedule = function () {
       const ev = demoEvent();
       return { days: demoDays(ev), items: db.sched.map(function (it) {
-        return { id: it.id, row: 0, day: it.day, hour: it.hour, end: it.end > it.hour ? it.end : it.hour + 1, nick: it.nick, text: it.text, fixed: !!it.fixed, map: it.map || '' };
+        return { id: it.id, row: 0, day: it.day, hour: it.hour, end: it.end > it.hour ? it.end : it.hour + 1, nick: it.nick, text: it.text, fixed: !!it.fixed, shared: !it.fixed && !it.token, map: it.map || '' };
       }) };
     };
     const slotCheck = function (d) {
@@ -1379,7 +1379,7 @@ select option { background: var(--field); color: var(--text); }
           if (bad) return { ok: false, error: bad };
           const it = db.sched.filter(function (x) { return x.id === d.id; })[0];
           if (!it) return { ok: false, error: '這一筆已經不在行程上了。' };
-          if (it.fixed || !it.token || it.token !== d.token) return { ok: false, error: '只能改自己排的行程喔。' };
+          if (it.fixed || (it.token && it.token !== d.token)) return { ok: false, error: it.fixed ? '「主揪提醒」不能改。' : '只能改自己排的行程喔。' };
           it.day = d.day; it.hour = Number(d.hour); it.nick = String(d.nick).trim(); it.text = String(d.text).trim();
           it.end = d.end === undefined || d.end === '' ? it.hour + 1 : Number(d.end); it.map = parseMap(d.map).url;
           save();
@@ -1390,7 +1390,7 @@ select option { background: var(--field); color: var(--text); }
         return later(450, function () {
           const it = db.sched.filter(function (x) { return x.id === d.id; })[0];
           if (!it) return { ok: false, error: '這一筆已經不在行程上了。' };
-          if (it.fixed || !it.token || it.token !== d.token) return { ok: false, error: '只能刪自己排的行程喔。' };
+          if (it.fixed || (it.token && it.token !== d.token)) return { ok: false, error: it.fixed ? '「主揪提醒」不能刪。' : '只能刪自己排的行程喔。' };
           db.sched = db.sched.filter(function (x) { return x.id !== d.id; });
           save();
           return { ok: true, removed: it.text, schedule: schedule() };
@@ -2659,7 +2659,7 @@ select option { background: var(--field); color: var(--text); }
       const hour = Number(it.hour);
       const end = Number(it.end) > hour ? Number(it.end) : hour + 1;
       const map = parseMap(it.map);
-      return { id: String(it.id || ''), day: String(it.day || ''), hour: hour, end: end, nick: String(it.nick || ''), text: String(it.text || ''), fixed: it.fixed === true, map: map.ok ? map.url : '' };
+      return { id: String(it.id || ''), day: String(it.day || ''), hour: hour, end: end, nick: String(it.nick || ''), text: String(it.text || ''), fixed: it.fixed === true, shared: it.shared === true && it.fixed !== true, map: map.ok ? map.url : '' };
     }) };
     state.schedAt = Date.now();
     setSchedSync('已同步 ' + clock(Date.now()));
@@ -2856,10 +2856,11 @@ select option { background: var(--field); color: var(--text); }
 
   function entryHtml(it, isNow, isNext) {
     const mine = it.id && state.mineSched[it.id];
-    return '<li class="entry' + (it.fixed ? ' fixed' : '') + (mine ? ' mine' : '') + (isNow ? ' is-now' : '') + (isNext ? ' is-next' : '') + (state.schedFresh[it.id] ? ' is-new' : '') + '" data-hour="' + it.hour + '" data-end="' + it.end + '">'
+    const canEdit = !!(mine || it.shared);                      // 自己排的，或是主揪排好、大家都能改的共用行程
+    return '<li class="entry' + (it.fixed ? ' fixed' : '') + (mine ? ' mine' : '') + (it.shared && !mine ? ' shared' : '') + (isNow ? ' is-now' : '') + (isNext ? ' is-next' : '') + (state.schedFresh[it.id] ? ' is-new' : '') + '" data-hour="' + it.hour + '" data-end="' + it.end + '">'
       + '<div class="tt-time"><b>' + hhmm(it.hour) + '</b>' + (it.end - it.hour > 1 ? '<small class="span">–' + hhmm(it.end) + '</small>' : '') + (isNow ? '<em>現在</em>' : '') + '</div>'
       + '<div><p class="what">' + esc(it.text) + '</p><p class="e-meta"><span class="who">' + esc(it.nick) + '</span>' + mapChip(it) + '</p></div>'
-      + (mine ? '<button type="button" class="edit" data-edit="' + esc(it.id) + '" aria-label="編輯「' + esc(it.text) + '」">編輯</button>' : '<span></span>')
+      + (canEdit ? '<button type="button" class="edit" data-edit="' + esc(it.id) + '" aria-label="編輯「' + esc(it.text) + '」">編輯</button>' : '<span></span>')
       + '</li>';
   }
 
@@ -2970,7 +2971,7 @@ select option { background: var(--field); color: var(--text); }
     $('#sfNick').value = it ? it.nick : String(store.get('gift-sched-nick', '') || store.get('gift-nick', '') || '');
     $('#sfText').value = it ? it.text : '';
     $('#sfMap').value = it ? it.map : '';
-    $('#sfTitle').textContent = it ? '改我的行程' : '排行程';
+    $('#sfTitle').textContent = it ? (it.shared && !state.mineSched[it.id] ? '改共用行程' : '改我的行程') : '排行程';
     $('#sfSave').textContent = it ? '儲存' : '排進去';
     const del = $('#sfDelete');
     del.hidden = !it;
@@ -3003,7 +3004,7 @@ select option { background: var(--field); color: var(--text); }
     state.schedBusy = true;
     $('#sfSave').disabled = true;
     $('#sfMsg').hidden = true;
-    (editId ? api.schedUpdate(Object.assign({ id: editId, token: state.mineSched[editId] }, d)) : api.schedAdd(d))
+    (editId ? api.schedUpdate(Object.assign({ id: editId, token: state.mineSched[editId] || '' }, d)) : api.schedAdd(d))
       .then(function (res) {
         if (!res || !res.ok) throw new UserError((res && res.error) || '沒有存到，請再試一次。');
         if (!editId) {
@@ -3037,7 +3038,7 @@ select option { background: var(--field); color: var(--text); }
       return;
     }
     state.schedBusy = true;
-    api.schedDelete({ id: it.id, token: state.mineSched[it.id] })
+    api.schedDelete({ id: it.id, token: state.mineSched[it.id] || '' })
       .then(function (res) {
         if (!res || !res.ok) throw new UserError((res && res.error) || '刪除失敗，請再試一次。');
         delete state.mineSched[it.id];
