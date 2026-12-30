@@ -984,7 +984,7 @@ select option { background: var(--field); color: var(--text); }
       <button type="button" class="btn btn-ghost" id="stageUndo">退回上一位</button>
     </div>
     <ol class="stage-done" id="stageDone" aria-label="已上台的順序"></ol>
-    <p class="stage-foot">順序只記在這支手機／這台電腦上，拿一台來主持就好。<button type="button" class="link-btn" id="stageReset">全部重來</button></p>
+    <p class="stage-foot"><span id="stageNote"></span> <button type="button" class="link-btn" id="stageReset">全部重來</button></p>
   </div>
 </section>
 
@@ -1163,6 +1163,9 @@ select option { background: var(--field); color: var(--text); }
       schedAdd: function (d) { return call('addScheduleItem', d); },
       schedUpdate: function (d) { return call('updateScheduleItem', d); },
       schedDelete: function (d) { return call('deleteScheduleItem', d); },
+      stageDraw: function () { return call('drawStage'); },
+      stageUndo: function () { return call('undoStage'); },
+      stageReset: function () { return call('resetStage'); },
     };
   }
 
@@ -1190,6 +1193,9 @@ select option { background: var(--field); color: var(--text); }
       schedAdd: function (d) { return post('sched-add', d); },
       schedUpdate: function (d) { return post('sched-update', d); },
       schedDelete: function (d) { return post('sched-delete', d); },
+      stageDraw: function () { return post('stage-draw', {}); },
+      stageUndo: function () { return post('stage-undo', {}); },
+      stageReset: function () { return post('stage-reset', {}); },
     };
   }
 
@@ -1217,7 +1223,23 @@ select option { background: var(--field); color: var(--text); }
       return { ok: true, event: ev, count: db.rows.length,
         names: db.rows.map(function (r) { return r.nick; }).filter(Boolean),
         missing: missingOf(),
-        full: ev.roster.length ? !missingOf().length : db.rows.length >= ev.people, drawn: db.pairs.length > 0, revealed: revealed(), pairs: pairs, serverTime: Date.now() };
+        full: ev.roster.length ? !missingOf().length : db.rows.length >= ev.people, drawn: db.pairs.length > 0, revealed: revealed(), pairs: pairs,
+        stage: db.pairs.length ? (db.stage || []).slice() : [], serverTime: Date.now() };
+    };
+    // 預覽模式的「上台抽人」：跟正式版一樣由「伺服器」抽，只是資料存在這個瀏覽器
+    const stagePoolDemo = function () {
+      const ev = demoEvent();
+      return ev.roster.length ? ev.roster.slice() : db.rows.map(function (r) { return r.nick; }).filter(Boolean);
+    };
+    const stageDemo = function (fn) {
+      return later(350, function () {
+        if (!db.pairs.length) return { ok: false, error: '還沒抽籤，等配對抽完再來決定誰先上台。' };
+        db.stage = db.stage || [];
+        const res = fn();
+        if (res && res.ok === false) return res;
+        save();
+        return Object.assign({ ok: true, stage: db.stage.slice() }, res || {});
+      });
     };
     const find = function (code) { return db.rows.filter(function (r) { return r.code === tidyCode(code); })[0]; };
     const schedule = function () {
@@ -1337,6 +1359,17 @@ select option { background: var(--field); color: var(--text); }
           return { ok: true, removed: it.text, schedule: schedule() };
         });
       },
+      stageDraw: function () {
+        return stageDemo(function () {
+          const left = stagePoolDemo().filter(function (n) { return db.stage.indexOf(n) < 0; });
+          if (!left.length) return { ok: false, error: '大家都上台過了。要重來的話按「全部重來」。' };
+          const pick = left[Math.floor(Math.random() * left.length)];
+          db.stage.push(pick);
+          return { pick: pick };
+        });
+      },
+      stageUndo: function () { return stageDemo(function () { db.stage.pop(); }); },
+      stageReset: function () { return stageDemo(function () { db.stage = []; }); },
     };
     function check(d) {
       if (!String(d.nick || '').trim()) return '請填暱稱，大家才知道還有誰沒填。';
@@ -1446,6 +1479,8 @@ select option { background: var(--field); color: var(--text); }
         return { giver: String(p.giver || ''), receiver: String(p.receiver || ''), label: String(p.label || ''), puzzle: String(p.puzzle || ''),
                  hints: (p.hints || []).map(function (h) { return String(h || ''); }).filter(Boolean) };
       }),
+      // 上台順序：舊版後端沒有這個欄位（null），網頁就退回只記在這台裝置
+      stage: Array.isArray(b.stage) ? b.stage.map(function (n) { return String(n || ''); }).filter(Boolean) : null,
     };
   }
 
@@ -2258,8 +2293,10 @@ select option { background: var(--field); color: var(--text); }
   }
 
   /* ── 上台抽人：抽完籤後，隨機抽出下一位上台交換 ───────── */
+  // 後端有「上台順序」功能（board.stage 是陣列）：由伺服器抽、紀錄寫在試算表，每個人看到的一樣。
+  // 舊版後端沒有這個欄位：退回在這台裝置抽、只記在這台裝置。
   const STAGE_KEY = 'gift-stage';
-  const stage = { spinning: false, timer: 0 };
+  const stage = { spinning: false, busy: false, timer: 0, seen: false };
 
   function stagePool() {
     const b = state.board;
@@ -2268,12 +2305,16 @@ select option { background: var(--field); color: var(--text); }
     return (r.length ? r : (b.names || [])).slice();
   }
 
+  function stageRemote() { const b = state.board; return !!(b && Array.isArray(b.stage)); }
+  function stageHas(list, name) { const k = nickKey(name); return list.some(function (n) { return nickKey(n) === k; }); }
+
   // 只留下還在名單上的人，而且每個人最多出現一次
   function stageDone(pool) {
-    const saved = store.get(STAGE_KEY, null);
-    const list = saved && Array.isArray(saved.done) ? saved.done : [];
-    const seen = {};
-    return list.filter(function (n) { if (pool.indexOf(n) < 0 || seen[n]) return false; seen[n] = true; return true; });
+    const b = state.board;
+    const list = stageRemote() ? b.stage : ((store.get(STAGE_KEY, null) || {}).done || []);
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(function (n) { if (stageHas(pool, n) && !stageHas(out, n)) out.push(n); });
+    return out;
   }
 
   function randBelow(n) {
@@ -2291,8 +2332,9 @@ select option { background: var(--field); color: var(--text); }
     box.hidden = !pool.length;
     syncStageCta();
     if (!pool.length) return;
-    const done = stageDone(pool), left = pool.filter(function (n) { return done.indexOf(n) < 0; });
+    const done = stageDone(pool), left = pool.filter(function (n) { return !stageHas(done, n); });
     const now = $('#stageNow');
+    const locked = stage.spinning || stage.busy;
     if (!stage.spinning) {
       now.classList.remove('spin');
       if (done.length) {
@@ -2307,49 +2349,86 @@ select option { background: var(--field); color: var(--text); }
     }
     $('#stageSub').textContent = '已上台 ' + done.length + ' / ' + pool.length;
     $('#stageLeft').textContent = left.length ? '還沒上台：' + left.join('、') : '大家都上台過了，互相拍拍手吧。';
-    $('#stageDraw').disabled = stage.spinning || !left.length;
+    $('#stageDraw').disabled = locked || !left.length;
     $('#stageDraw').textContent = !done.length ? '抽第一位上台' : (left.length ? '抽下一位上台' : '都抽完了');
-    $('#stageUndo').disabled = stage.spinning || !done.length;
+    $('#stageUndo').disabled = locked || !done.length;
     $('#stageReset').hidden = !done.length;
+    $('#stageNote').textContent = stageRemote()
+      ? '紀錄寫在試算表的「上台順序」分頁，每個人的手機看到的都一樣。'
+      : '順序只記在這支手機／這台電腦上，拿一台來主持就好。';
     $('#stageDone').innerHTML = done.map(function (n, i) { return '<li' + (i === done.length - 1 ? ' class="cur"' : '') + '>' + esc(n) + '</li>'; }).join('');
   }
 
+  function stageFail(err) {
+    toast(err instanceof UserError ? err.message : '操作失敗（' + errText(err) + '），再試一次。');
+  }
+
+  // 呼叫伺服器版的 抽／退回／重來；成功就把回傳的最新順序放進 board
+  function stageCall(name) {
+    return api[name]().then(function (res) {
+      if (!res || !res.ok) throw new UserError((res && res.error) || '操作失敗');
+      if (state.board && Array.isArray(res.stage)) state.board.stage = res.stage.map(function (n) { return String(n || ''); }).filter(Boolean);
+      return res;
+    });
+  }
+
   function stageDraw() {
-    if (stage.spinning) return;
+    if (stage.spinning || stage.busy) return;
     const pool = stagePool(), done = stageDone(pool);
-    const left = pool.filter(function (n) { return done.indexOf(n) < 0; });
+    const left = pool.filter(function (n) { return !stageHas(done, n); });
     if (!left.length) return;
-    const pick = left[randBelow(left.length)];                 // 先決定是誰，下面的轉動只是演出
-    const commit = function () {
+    const remote = stageRemote();
+    let settled = false, failed = null, local = null;
+    if (remote) {
+      stageCall('stageDraw').then(function () { settled = true; }, function (err) { failed = err; settled = true; });
+    } else {
+      local = left[randBelow(left.length)];                    // 先決定是誰，下面的轉動只是演出
+      settled = true;
+    }
+    const finish = function () {
       stage.spinning = false;
-      store.set(STAGE_KEY, { done: done.concat(pick) });
+      if (failed) { renderStage(); stageFail(failed); return; }
+      if (!remote) store.set(STAGE_KEY, { done: done.concat(local) });
       const now = $('#stageNow');
       renderStage();
       now.classList.remove('land'); void now.offsetWidth; now.classList.add('land');
     };
-    if (REDUCE || left.length === 1) { commit(); return; }
+    if (REDUCE || (!remote && left.length === 1)) {
+      if (settled) { finish(); return; }
+      stage.spinning = true; renderStage();
+      (function wait() { if (settled) finish(); else setTimeout(wait, 120); })();
+      return;
+    }
     stage.spinning = true;
     const now = $('#stageNow');
     now.classList.remove('idle', 'land'); now.classList.add('spin');
     $('#stageKicker').textContent = '抽籤中…';
     renderStage();
     let step = 0, last = '';
-    const total = 16;                                          // 越轉越慢，最後停在抽中的人
+    const total = 16;                                          // 越轉越慢；伺服器還沒回來就用慢速繼續轉，回來才停
     (function tick() {
       step++;
-      let nm = pick;
-      if (step < total) { do { nm = left[randBelow(left.length)]; } while (nm === last && left.length > 1); }
+      if (step >= total && settled) { finish(); return; }
+      let nm;
+      do { nm = left[randBelow(left.length)]; } while (nm === last && left.length > 1);
       last = nm;
       $('#stageName').textContent = nm;
-      if (step >= total) { commit(); return; }
-      stage.timer = setTimeout(tick, 60 + step * step * 1.1);
+      stage.timer = setTimeout(tick, step < total ? 60 + step * step * 1.1 : 240);
     })();
   }
 
   function stageUndo() {
-    if (stage.spinning) return;
+    if (stage.spinning || stage.busy) return;
     const pool = stagePool(), done = stageDone(pool);
     if (!done.length) return;
+    if (stageRemote()) {
+      stage.busy = true; renderStage();
+      stageCall('stageUndo')
+        .then(function () { toast('退回上一位了，可以重新抽'); })
+        .catch(stageFail)
+        .then(function () { stage.busy = false; renderStage(); });
+      return;
+    }
     done.pop();
     store.set(STAGE_KEY, { done: done });
     renderStage();
@@ -2358,6 +2437,7 @@ select option { background: var(--field); color: var(--text); }
 
   function stageReset() {
     const btn = $('#stageReset');
+    if (stage.spinning || stage.busy) return;
     if (!btn.classList.contains('armed')) {                    // 第一下先確認，4 秒內再按才真的清掉
       btn.classList.add('armed'); btn.textContent = '再按一次，確定全部重來';
       clearTimeout(btn._t);
@@ -2366,6 +2446,14 @@ select option { background: var(--field); color: var(--text); }
     }
     clearTimeout(btn._t);
     btn.classList.remove('armed'); btn.textContent = '全部重來';
+    if (stageRemote()) {
+      stage.busy = true; renderStage();
+      stageCall('stageReset')
+        .then(function () { toast('上台順序清掉了'); })
+        .catch(stageFail)
+        .then(function () { stage.busy = false; renderStage(); });
+      return;
+    }
     store.set(STAGE_KEY, { done: [] });
     renderStage();
     toast('上台順序清掉了');
@@ -3035,6 +3123,14 @@ select option { background: var(--field); color: var(--text); }
       refreshBoard();
       if (state.page === 'schedule' && !state.dlgOpen) refreshSchedule();
     }, 60000);
+    // 「上台抽人」卡片在畫面上、而且上台紀錄是存在試算表的時候，每 6 秒對一次，別支手機抽的人這邊也看得到
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { stage.seen = es.some(function (e) { return e.isIntersecting; }); }).observe($('#stageBox'));
+    }
+    setInterval(function () {
+      if (document.visibilityState !== 'visible' || !stage.seen || stage.spinning || stage.busy || !stageRemote()) return;
+      refreshBoard();
+    }, 6000);
     let ticks = 0;
     setInterval(function () {
       ticks++;
