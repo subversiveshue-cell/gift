@@ -530,7 +530,8 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: 2px solid va
 .nav-addr b { flex: 1 1 auto; min-width: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .nav-addr .link-btn { flex: none; color: #5b3fd0; font-size: 14px; font-weight: 700; }
 .nav-warn { display: flex; gap: 8px; margin: 10px 0 0; padding: 10px 12px; border: 2px dashed #c93a52; border-radius: 10px; background: #fff0f2; color: #8c1f33; font-size: 14px; font-weight: 700; line-height: 1.65; }
-.nav-warn span { flex: none; }
+.nav-warn span:first-child { flex: none; }
+.nav-warn span:last-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .rules-card { margin-top: 14px; padding: 15px 16px 14px; border: 2px solid var(--ink); border-radius: 18px; background: #e7f4ec; color: var(--ink); }
 .rules-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: .1em; }
 .rules-card p { margin: 0; font-size: 14.5px; line-height: 1.7; }
@@ -554,6 +555,24 @@ button.nav-go { width: 100%; font-family: inherit; cursor: pointer; }
 .remind li::before { content: "•"; position: absolute; left: 6px; color: #b36a00; font-weight: 800; }
 .remind li b { padding: 1px 7px; border-radius: 6px; background: var(--gold); font-family: var(--mono); }
 .remind .rm-note { color: var(--ink-soft); font-size: 13.5px; }
+.remind .rm-secret::before { content: none; }
+.remind .rm-secret { padding-left: 0; }
+.sec-rows { display: grid; gap: 6px; }
+.sec-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1.5px solid #e2d4a8; }
+.sec-row > span { flex: none; font-size: 14.5px; font-weight: 700; }
+.remind .sec-row b { min-width: 0; padding: 1px 8px; font-size: 16px; letter-spacing: .08em; overflow-wrap: anywhere; text-align: right; transition: filter .25s; }
+.rm-secret[data-state="locked"] .sec-row b { filter: blur(6px); user-select: none; -webkit-user-select: none; pointer-events: none; }   /* 顯示的只是假的點點，真正的密碼要驗證後才會從伺服器拿到 */
+.rm-secret[data-state="open"] .sec-row b { background: var(--gold); }
+.sec-form { margin-top: 10px; }
+.sec-form label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.sec-ask { display: flex; gap: 8px; }
+.sec-ask .code-input { flex: 1 1 auto; min-width: 0; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.sec-go { flex: none; min-height: 46px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 12px; background: #1f6b4f; color: #fff; font: inherit; font-size: 16px; font-weight: 800; letter-spacing: .1em; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+.sec-go:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.sec-go[disabled] { opacity: .6; cursor: progress; }
+.sec-msg { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: #8c1f33; font-weight: 700; }
+.sec-lock { display: block; margin: 8px 0 0 auto; font-size: 13.5px; color: var(--ink-soft); }
+.rm-secret[data-state="open"] .sec-form { display: none; }
 .plan-head { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px; }
 .plan-badge { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border: 2px solid var(--snow); border-radius: 10px; background: #342c6b; color: var(--snow); font: 800 19px/1 var(--mono); }
 .plan-head h3 { margin: 0; color: var(--snow); font-size: 20px; font-weight: 700; letter-spacing: .1em; }
@@ -1036,12 +1055,26 @@ select option { background: var(--field); color: var(--text); }
         <li>進入社區後，請協助關上電動門，謝謝！</li>
         <li>牙刷、牙膏、毛巾請自備</li>
         <li>大門口有 Wi-Fi：<b>CHT7788</b></li>
-        <li class="rm-note">信箱密碼和 Wi-Fi 密碼不放在公開網頁，請看民宿須知，或問主揪。</li>
+        <li class="rm-secret" id="secretBox" data-state="locked">
+          <div class="sec-rows" id="secretRows" aria-live="polite">
+            <div class="sec-row"><span>信箱密碼</span><b class="sec-val" aria-hidden="true">●●●</b></div>
+            <div class="sec-row"><span>Wi-Fi 密碼</span><b class="sec-val" aria-hidden="true">●●●●●●●●●●</b></div>
+          </div>
+          <form class="sec-form" id="secretForm" autocomplete="off">
+            <label for="secretCode">🔒 輸入你的出題密碼就能看</label>
+            <div class="sec-ask">
+              <input id="secretCode" class="code-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 碼密碼">
+              <button type="submit" class="sec-go" id="secretGo">解鎖</button>
+            </div>
+          </form>
+          <p class="sec-msg" id="secretMsg" role="status" hidden></p>
+          <button type="button" class="link-btn sec-lock" id="secretLock" hidden>重新鎖上</button>
+        </li>
       </ul>
     </section>
     <section class="rules-card" aria-labelledby="rulesTitle">
       <h3 id="rulesTitle">📄 訂房須知</h3>
-      <p>房東給的須知：購物、開車導航、取鑰匙、噪音、廚餘、退房…（信箱密碼和 Wi-Fi 密碼已經遮掉，要的話問主揪）</p>
+      <p>房東給的須知：購物、開車導航、取鑰匙、噪音、廚餘、退房…（信箱密碼和 Wi-Fi 密碼在這份檔案裡已經遮掉，上面的「溫馨提醒」輸入出題密碼就看得到）</p>
       <button type="button" class="nav-go" id="rulesOpen">在這裡預覽</button>
       <p class="rules-alt"><a id="rulesPdf" href="https://subversiveshue-cell.github.io/gift/house-rules.pdf" target="_blank" rel="noopener noreferrer">用 PDF 開啟 / 下載 ↗</a></p>
     </section>
@@ -1163,6 +1196,7 @@ select option { background: var(--field); color: var(--text); }
       schedAdd: function (d) { return call('addScheduleItem', d); },
       schedUpdate: function (d) { return call('updateScheduleItem', d); },
       schedDelete: function (d) { return call('deleteScheduleItem', d); },
+      secrets: function (d) { return call('getSecrets', d); },
       stageDraw: function () { return call('drawStage'); },
       stageUndo: function () { return call('undoStage'); },
       stageReset: function () { return call('resetStage'); },
@@ -1193,6 +1227,7 @@ select option { background: var(--field); color: var(--text); }
       schedAdd: function (d) { return post('sched-add', d); },
       schedUpdate: function (d) { return post('sched-update', d); },
       schedDelete: function (d) { return post('sched-delete', d); },
+      secrets: function (d) { return post('secrets', d); },
       stageDraw: function () { return post('stage-draw', {}); },
       stageUndo: function () { return post('stage-undo', {}); },
       stageReset: function () { return post('stage-reset', {}); },
@@ -1357,6 +1392,12 @@ select option { background: var(--field); color: var(--text); }
           db.sched = db.sched.filter(function (x) { return x.id !== d.id; });
           save();
           return { ok: true, removed: it.text, schedule: schedule() };
+        });
+      },
+      secrets: function (d) {
+        return later(300, function () {
+          if (!find(d.code)) return { ok: false, error: '找不到這組密碼。檢查一下有沒有打錯，真的忘了就找主揪。' };
+          return { ok: true, items: [{ label: '信箱密碼', value: '（預覽示範）' }, { label: 'Wi-Fi 密碼', value: '（預覽示範）' }] };
         });
       },
       stageDraw: function () {
@@ -2184,7 +2225,7 @@ select option { background: var(--field); color: var(--text); }
         next.classList.add(c);
         setTimeout(function () { next.classList.remove(c); }, 450);
       }
-      if (name === 'schedule') onScheduleShown();
+      if (name === 'schedule') { onScheduleShown(); autoSecret(); }
     };
     if (prev && prev !== next) {
       if (opts.instant || REDUCE) { prev.hidden = true; enter(); }
@@ -2290,6 +2331,67 @@ select option { background: var(--field); color: var(--text); }
     $('#rulesView').hidden = true;
     document.body.style.overflow = '';
     $('#rulesOpen').focus();
+  }
+
+  /* ── 住宿密碼（信箱、Wi-Fi）：輸入有效的出題密碼才從伺服器拿 ───────── */
+  // 網頁上先顯示的是假的點點加模糊；真正的密碼不在網頁裡，在試算表的「住宿密碼」分頁，驗證通過才會傳回來。
+  const SECRET_KEY = 'gift-secret-code';
+  const secret = { open: false, busy: false, code: '' };
+
+  function secretMsg(text) {
+    const el = $('#secretMsg');
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+
+  function renderSecretOpen(items) {
+    secret.open = true;
+    $('#secretBox').dataset.state = 'open';
+    $('#secretRows').innerHTML = items.length
+      ? items.map(function (it) { return '<div class="sec-row"><span>' + esc(it.label) + '</span><b>' + esc(it.value) + '</b></div>'; }).join('')
+      : '<div class="sec-row"><span>目前沒有需要保密的資訊</span></div>';
+    $('#secretLock').hidden = false;
+    secretMsg('');
+  }
+
+  function lockSecret(forget) {
+    secret.open = false; secret.code = '';
+    if (forget) store.remove(SECRET_KEY);
+    $('#secretBox').dataset.state = 'locked';
+    $('#secretRows').innerHTML =
+      '<div class="sec-row"><span>信箱密碼</span><b class="sec-val" aria-hidden="true">●●●</b></div>' +
+      '<div class="sec-row"><span>Wi-Fi 密碼</span><b class="sec-val" aria-hidden="true">●●●●●●●●●●</b></div>';
+    $('#secretLock').hidden = true;
+    $('#secretCode').value = '';
+  }
+
+  // quiet＝自動嘗試（這台裝置已經有出題密碼）：失敗就靜靜保持遮住，不跳錯誤
+  function fetchSecrets(code, quiet) {
+    code = tidyCode(code);
+    if (secret.busy || secret.open) return;
+    if (!code) { if (!quiet) { secretMsg('請輸入 6 碼出題密碼。'); $('#secretCode').focus(); } return; }
+    secret.busy = true; $('#secretGo').disabled = true;
+    if (!quiet) secretMsg('確認中…');
+    api.secrets({ code: code })
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '查詢失敗');
+        secret.code = code;
+        store.set(SECRET_KEY, code);
+        renderSecretOpen(Array.isArray(res.items) ? res.items.map(function (it) { return { label: String(it.label || ''), value: String(it.value || '') }; }) : []);
+      })
+      .catch(function (err) {
+        if (err instanceof UserError && /找不到這組密碼/.test(err.message)) store.remove(SECRET_KEY);
+        if (quiet) return;
+        secretMsg(err instanceof UserError ? err.message : '查不到（' + errText(err) + '），再試一次。');
+      })
+      .then(function () { secret.busy = false; $('#secretGo').disabled = false; });
+  }
+
+  // 這台裝置填過題目，或之前解鎖過：進行程頁就自動解開
+  function autoSecret() {
+    if (secret.open || secret.busy) return;
+    const code = state.code || store.get(SECRET_KEY, '');
+    if (code) fetchSecrets(code, true);
   }
 
   /* ── 上台抽人：抽完籤後，隨機抽出下一位上台交換 ───────── */
@@ -3064,6 +3166,8 @@ select option { background: var(--field); color: var(--text); }
     $('#rulesClose').addEventListener('click', closeRules);
     $('#rulesView').addEventListener('click', function (e) { if (e.target === this || e.target.id === 'rulesScroll') closeRules(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#rulesView').hidden) closeRules(); });
+    $('#secretForm').addEventListener('submit', function (e) { e.preventDefault(); fetchSecrets($('#secretCode').value, false); });
+    $('#secretLock').addEventListener('click', function () { lockSecret(true); toast('已經鎖上了'); });
     $('#stageDraw').addEventListener('click', stageDraw);
     $('#stageUndo').addEventListener('click', stageUndo);
     $('#stageReset').addEventListener('click', stageReset);
