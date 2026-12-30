@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>跨年交換禮物</title>
+<meta name="description" content="注音交換禮物：把你想要的東西寫成注音謎題，再給幾個提示。">
+<meta property="og:title" content="跨年交換禮物">
+<meta property="og:description" content="注音交換禮物：把你想要的東西寫成注音謎題，再給幾個提示。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d1750">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Cormorant+Garamond:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #16123a;
+  --ground-deep: #0d0a28;
+  --panel: #1f1a4d;
+  --field: #2a2362;
+  --line: #43388a;
+  --line-soft: #322a70;
+  --text: #f4effb;
+  --muted: #bdb5da;
+  --faint: #9189b8;
+  --snow: #f6f2fd;
+  --gold: #f5ca7c;
+  --gold-deep: #d8a65a;
+  --berry: #e5546b;
+  --berry-hi: #f3788c;
+  --on-berry: #2d0a13;
+  --holly: #62c795;
+  --on-holly: #0b2a1b;
+  --rose: #f08aa4;
+  --display: "LXGW WenKai TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --latin: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--text);
+  font: 16px/1.7 var(--body);
+  font-synthesis: none;
+}
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--berry-hi); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { width: 100%; max-width: 560px; margin-inline: auto; padding-inline: 20px; }
+
+.demo-bar { background: #2e2357; color: var(--gold); font-size: 13.5px; line-height: 1.55; }
+.demo-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-block: 9px; }
+.link-btn { padding: 0; border: 0; background: none; color: var(--berry-hi); font-size: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ══ 主視覺：日出 · 雪山 · 小木屋 ══════════════════════════ */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 700px; background: var(--ground); }
+@media (min-width: 900px) { .hero { min-height: 820px; } }
+.hero > * { position: absolute; }
+
+/* 天空（#222 顆粒漸層）：最終的黎明色，上面有三團緩慢飄移的光暈與底片顆粒 */
+.sky {
+  inset: 0; z-index: 0; overflow: hidden;
+  background: linear-gradient(180deg, #1d1750 0%, #43357f 35%, #7c4f98 52%, #c96f99 66%, #f59a98 78%, #ffc79a 88%, #ffd9ae 100%);
+}
+.sky::before {
+  content: ""; position: absolute; inset: -20%;
+  background:
+    radial-gradient(40% 34% at 20% 62%, rgba(255, 140, 160, .55), transparent 70%),
+    radial-gradient(36% 30% at 78% 70%, rgba(255, 205, 150, .55), transparent 70%),
+    radial-gradient(44% 36% at 50% 30%, rgba(150, 110, 220, .5), transparent 70%);
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.sky::after {
+  content: ""; position: absolute; inset: -80px; opacity: .2; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .9s steps(1) infinite;
+}
+@keyframes drift {
+  0% { transform: translate3d(-3%, 0, 0); }
+  50% { transform: translate3d(3%, -2%, 0); }
+  100% { transform: translate3d(-1%, 3%, 0); }
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-30px, 18px); } 33% { transform: translate(22px, -26px); }
+  50% { transform: translate(-14px, -34px); } 67% { transform: translate(34px, 12px); } 83% { transform: translate(-24px, 30px); }
+}
+
+/* 日出前的夜色：開場很暗，約 3.4 秒慢慢退去（最後狀態是完全透明） */
+.night, .scene-night { inset: 0; pointer-events: none; opacity: 0; animation: dawn 3.4s ease-in-out .2s both; }
+.night { z-index: 1; background: linear-gradient(180deg, #0b0828 0%, #17123f 45%, #2a2060 100%); }
+.scene-night { z-index: 4; background: linear-gradient(180deg, rgba(10, 8, 40, .4), rgba(10, 8, 40, .66)); }
+@keyframes dawn { from { opacity: 1; } to { opacity: 0; } }
+
+/* 殘星（#227 閃爍星空）：天亮後只剩一點點 */
+.stars { inset: 0; z-index: 2; width: 100%; height: 100%; opacity: .4; pointer-events: none; animation: starfade 3.4s ease-in-out .2s both; }
+@keyframes starfade { from { opacity: 1; } to { opacity: .4; } }
+
+/* 場景：固定 1200:520 的比例，太陽和光芒用百分比對齊 SVG 裡的山谷 */
+.scene { z-index: 3; left: 50%; bottom: -2px; width: max(100%, 760px); aspect-ratio: 1200 / 520; transform: translateX(-50%); pointer-events: none; }
+.scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.sun-glow {
+  position: absolute; left: 58.75%; top: 63.5%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 222, 170, .5) 0, rgba(255, 170, 160, .24) 32%, transparent 62%);
+  animation: glow-in 3.4s ease-out .4s both;
+}
+@keyframes glow-in { from { opacity: 0; } }
+.rays {
+  position: absolute; left: 58.75%; top: 63.5%; width: 1500px; height: 1500px; margin: -750px 0 0 -750px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 228, 176, .24) 0 4deg, transparent 4deg 12deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 14%, transparent 44%);
+  mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .5) 14%, transparent 44%);
+  animation: spin 30s linear infinite, rays-in 3s ease-out 1.2s both;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rays-in { from { opacity: 0; } }
+.sun {
+  position: absolute; left: 58.75%; top: 63.5%; width: 9%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fffbe8 0 38%, #ffe6ac 62%, #ffbd7c 100%);
+  box-shadow: 0 0 50px 16px rgba(255, 218, 160, .6), 0 0 150px 54px rgba(255, 160, 150, .38);
+  animation: sunrise 3.2s cubic-bezier(.2, .7, .2, 1) .2s both;
+}
+@keyframes sunrise { from { transform: translate(-50%, 135%); } }
+
+/* SVG 裡的小動態 */
+.mist { animation: mist 22s ease-in-out infinite alternate; }
+@keyframes mist { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+.win { animation: flicker 3.6s ease-in-out infinite alternate; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 42% { opacity: .82; } 58% { opacity: .94; } }
+.smoke { transform-box: fill-box; transform-origin: center; animation: smoke 5s ease-out infinite; opacity: 0; }
+.smoke:nth-of-type(2) { animation-delay: 1.7s; }
+.smoke:nth-of-type(3) { animation-delay: 3.3s; }
+@keyframes smoke { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: .55; } 100% { transform: translate(10px, -34px) scale(1.7); opacity: 0; } }
+.bulb { animation: twinkle 2.4s ease-in-out infinite; }
+.bulb:nth-child(2n) { animation-delay: .6s; } .bulb:nth-child(3n) { animation-delay: 1.3s; } .bulb:nth-child(5n) { animation-delay: 1.9s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.star-glow { transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .25; transform: scale(.9); } 50% { opacity: .6; transform: scale(1.25); } }
+
+/* 雪（#174 飄落花瓣 → 雪花） */
+.snow { inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+
+/* 標題區 */
+.hero-inner { z-index: 6; inset: 0 0 auto 0; padding-top: 64px; text-align: center; }
+@media (min-width: 900px) { .hero-inner { padding-top: 118px; text-align: left; } }
+.hero-inner .wrap-in { width: 100%; max-width: 560px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 900px) { .hero-inner .wrap-in { max-width: 1120px; } .hero-copy { max-width: 700px; } .title { white-space: nowrap; } }
+.eyebrow { color: var(--gold); font-size: 13px; letter-spacing: .28em; text-shadow: 0 1px 14px rgba(20, 10, 60, .5); animation: fade-up .9s var(--ease-out) .5s both; }
+.title {
+  margin-top: 14px; color: var(--snow); font-weight: 300; font-size: clamp(38px, 10.6vw, 78px);
+  line-height: 1.25; letter-spacing: .2em; text-shadow: 0 2px 34px rgba(24, 12, 70, .6);
+}
+.title .ch { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0 .14em; margin-bottom: -.14em; }
+.title .ch i { display: inline-block; font-style: normal; animation: rise-in .95s var(--ease-out) both; animation-delay: calc(.8s + var(--i) * .06s); }
+.title .sp { display: inline-block; width: .4em; }
+@media (max-width: 899px) { .title { padding-left: .2em; } }
+@keyframes rise-in { from { transform: translateY(112%); } }
+.tagline { margin-top: 20px; color: #e6dcf4; font-size: 16.5px; line-height: 1.8; text-shadow: 0 1px 18px rgba(24, 12, 70, .65); }
+.tagline .tl { display: block; animation: line-in 1.1s cubic-bezier(.33, 1, .68, 1) both; animation-delay: calc(1.7s + var(--i) * .28s); }
+@keyframes line-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+.meta { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: fade-up .9s var(--ease-out) 2.4s both; }
+@media (min-width: 900px) { .meta { justify-content: flex-start; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } }
+.chip {
+  padding: 5px 14px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px;
+  background: rgba(22, 14, 64, .38); color: #ece4f8; font-size: 13.5px; white-space: nowrap;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.chip b { color: var(--gold); font-weight: 600; }
+.hero-cta { margin-top: 26px; animation: fade-up .9s var(--ease-out) 2.6s both; }
+
+/* 按鈕（#109 光澤掃過） */
+.btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 28px; border: 1px solid transparent; border-radius: 999px;
+  font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, box-shadow .25s ease, border-color .2s ease;
+}
+.btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 38%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-20deg);
+  animation: shine 2.4s ease-in-out infinite;
+}
+@keyframes shine { 0% { left: -60%; } 38%, 100% { left: 150%; } }
+.btn:hover::after { animation-duration: 1.1s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.btn-snow { background: linear-gradient(180deg, #fffafd, #f7e6f2); color: #3a2a72; box-shadow: 0 12px 30px -10px rgba(255, 150, 175, .75), 0 0 0 1px rgba(255, 255, 255, .4) inset; }
+.btn-snow:hover { box-shadow: 0 16px 36px -10px rgba(255, 150, 175, .95); }
+.btn-go { background: linear-gradient(180deg, var(--berry-hi), var(--berry)); color: var(--on-berry); box-shadow: 0 10px 26px -10px rgba(229, 84, 107, .9); }
+.btn-go:hover { box-shadow: 0 14px 32px -8px rgba(229, 84, 107, 1); }
+.btn-ghost { border-color: var(--line); background: rgba(255, 255, 255, .04); color: var(--text); }
+.btn-ghost::after { display: none; }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn[disabled] { opacity: .6; cursor: progress; box-shadow: none; }
+.btn[disabled]::after { animation: none; display: none; }
+.btn-block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-row .btn { flex: 1 1 140px; }
+
+/* ══ 進度：七份聖誕禮物 ═══════════════════════════════════ */
+.progress { padding-block: 6px 34px; animation: rise-card .8s var(--ease-out) 1.9s both; }
+@keyframes rise-card { from { opacity: 0; transform: translateY(30px) scale(.95); filter: blur(4px); } }
+.gifts { display: grid; gap: 9px; max-width: 340px; margin: 0 auto 12px; }
+.gift {
+  --wrap: #e5546b; --rib: #f5ca7c;
+  position: relative; aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 7px; background: rgba(255, 255, 255, .03);
+}
+.gift:nth-child(5n+2) { --wrap: #3f9c72; --rib: #e5546b; }
+.gift:nth-child(5n+3) { --wrap: #e9b85f; --rib: #e5546b; }
+.gift:nth-child(5n+4) { --wrap: #ece7f7; --rib: #e5546b; }
+.gift:nth-child(5n+5) { --wrap: #6f88dc; --rib: #f5ca7c; }
+.gift::before, .gift::after { content: ""; position: absolute; background: var(--line); }
+.gift::before { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+.gift::after { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+.gift.filled { border-color: transparent; background: var(--wrap); box-shadow: 0 0 16px -2px var(--wrap); }
+.gift.filled::before, .gift.filled::after { background: var(--rib); }
+.progress-text { color: var(--muted); font-size: 14px; text-align: center; }
+.progress-text b { margin-inline: 2px; color: var(--gold); font-family: var(--latin); font-size: 32px; font-weight: 500; line-height: 1; vertical-align: -3px; font-variant-numeric: lining-nums; }
+.names { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
+.names span { padding: 3px 12px; border: 1px solid rgba(98, 199, 149, .32); border-radius: 999px; background: rgba(98, 199, 149, .09); color: var(--holly); font-size: 13.5px; }
+.names span.me { border-color: var(--gold-deep); background: rgba(245, 202, 124, .14); color: var(--gold); font-weight: 700; }
+.names span em { margin-left: 5px; font-style: normal; opacity: .75; }
+
+/* ══ 卡片：糖果杖緞帶 ════════════════════════════════════ */
+.card {
+  position: relative; overflow: hidden; padding: 32px 20px 24px;
+  border: 1px solid var(--line); border-radius: 22px;
+  background: linear-gradient(180deg, rgba(43, 35, 100, .95), rgba(31, 26, 77, .95));
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .85);
+  animation: rise-card .8s var(--ease-out) 2.1s both;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 7px;
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 9px, #f7f2fb 9px 18px);
+}
+@media (min-width: 560px) { .card { padding: 36px 30px 28px; } }
+.card-head { margin-bottom: 20px; }
+.card-title { color: var(--gold); font-size: 24px; }
+.card-sub { margin-top: 4px; color: var(--muted); font-size: 14.5px; }
+
+.rules { display: grid; gap: 9px; margin: 0 0 22px; padding: 15px 16px; list-style: none; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(255, 255, 255, .025); }
+.rules li { position: relative; padding-left: 20px; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.rules li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--berry); box-shadow: 0 0 8px var(--berry); }
+
+.form { display: grid; gap: 18px; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.field-label { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+.field-label b { margin-right: 9px; color: var(--gold); font-family: var(--display); font-size: 16px; font-weight: 700; }
+input[type="text"], textarea {
+  width: 100%; min-width: 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--field);
+  color: var(--text); font: inherit; font-size: 16px; line-height: 1.4;
+}
+textarea { min-height: 72px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #7f77ad; }
+input[type="text"]:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* 注音題目：顯示列 + 37 鍵鍵盤（#231 立體按壓） */
+.bopo-show { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+.bopo-field { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: var(--gold); font-family: var(--mono); font-size: 26px; letter-spacing: .1em; line-height: 1.5; }
+.bopo-field:focus-visible { outline: none; }
+.bopo-show:focus-within { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
+.bopo-field::placeholder { color: #7a72a8; font-size: 17px; letter-spacing: 0; }
+.bopo-del { flex: none; min-width: 48px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .05); color: var(--muted); font-size: 16px; cursor: pointer; }
+.bopo-del:hover { border-color: var(--berry); color: var(--berry-hi); }
+.bopo-pad { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 6px; margin-top: 10px; padding-bottom: 5px; }
+.bopo-key {
+  min-height: 42px; padding: 0; border: 0; border-radius: 10px; background: #383079; color: var(--text); font-size: 18px; line-height: 1; cursor: pointer;
+  box-shadow: 0 4px 0 #1d1752, 0 8px 14px rgba(8, 5, 30, .45);
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.bopo-key:hover { background: #443b92; transform: translateY(-1px); box-shadow: 0 5px 0 #1d1752, 0 10px 16px rgba(8, 5, 30, .5); }
+.bopo-key:active { transform: translateY(4px); box-shadow: 0 0 0 #1d1752, 0 2px 6px rgba(8, 5, 30, .5); background: #5a4fb4; }
+.bopo-hint { margin-top: 6px; color: var(--faint); font-size: 13px; line-height: 1.6; }
+.bopo-hint b { color: var(--gold-deep); font-weight: 600; }
+
+.msg { padding: 11px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.6; }
+.msg-bad { border: 1px solid rgba(229, 84, 107, .5); background: rgba(229, 84, 107, .12); color: #ffd0d8; }
+.foot-note { color: var(--faint); font-size: 13px; text-align: center; }
+
+/* 密碼揭曉（#077 亂碼揭示） */
+.code-box { display: grid; gap: 14px; justify-items: center; padding: 22px 16px 18px; border: 1px solid var(--gold-deep); border-radius: 16px; background: linear-gradient(180deg, rgba(245, 202, 124, .14), rgba(245, 202, 124, .04)); text-align: center; }
+.code-label { color: var(--gold-deep); font-size: 13px; letter-spacing: .18em; }
+.code-value { font-family: var(--mono); font-size: clamp(30px, 9vw, 42px); font-weight: 700; letter-spacing: .18em; color: var(--gold); text-shadow: 0 0 26px rgba(245, 202, 124, .4); word-break: break-all; min-height: 1.3em; }
+.code-value .sc { opacity: .45; color: var(--rose); }
+.code-why { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.code-why b { color: var(--text); }
+.warn-strip { display: flex; gap: 9px; padding: 11px 14px; border: 1px solid rgba(229, 84, 107, .45); border-radius: 12px; background: rgba(229, 84, 107, .1); color: #ffd6dc; font-size: 14px; line-height: 1.6; }
+.warn-strip span:first-child { flex: none; }
+.done-head { display: grid; gap: 6px; justify-items: center; text-align: center; margin-bottom: 18px; }
+.done-mark { width: 46px; height: 46px; border-radius: 50%; background: rgba(98, 199, 149, .16); border: 1.5px solid var(--holly); display: grid; place-items: center; color: var(--holly); font-size: 22px; }
+.done-title { color: var(--holly); font-size: 23px; }
+
+.recall { display: grid; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.recall summary { color: var(--muted); font-size: 14px; cursor: pointer; list-style: none; }
+.recall summary::-webkit-details-marker { display: none; }
+.recall summary::before { content: "＋ "; color: var(--berry-hi); }
+.recall[open] summary::before { content: "− "; }
+.recall-body { display: grid; gap: 10px; padding-top: 4px; }
+.code-input { font-family: var(--mono); font-size: 18px; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+
+.foot { padding-block: 26px 48px; color: var(--faint); font-size: 13px; text-align: center; line-height: 1.7; animation: rise-card .8s var(--ease-out) 2.3s both; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  max-width: min(calc(100vw - 32px), 420px); padding: 12px 18px; border-radius: 14px;
+  background: var(--gold); color: #2e2108; font-weight: 700; box-shadow: 0 14px 34px rgba(0, 0, 0, .55);
+  transform: translate(-50%, 0); transition: opacity .2s ease, transform .2s ease;
+}
+.toast.off { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gift.filled { animation: pop .45s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+}
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* 偏好減少動態：所有動畫關掉，畫面直接停在日出後的最終狀態 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* ══ 倒數（#062 翻牌）：像車站時刻表，數字翻到定位 ═══════════ */
+.hero-actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 24px; }
+@media (min-width: 900px) { .hero-actions { justify-content: flex-start; } }
+.hero-actions .hero-cta { margin-top: 0; animation-delay: 2.9s; }
+.countdown { display: grid; gap: 7px; justify-items: center; animation: fade-up .9s var(--ease-out) 2.6s both; }
+@media (min-width: 900px) { .countdown { justify-items: start; } }
+.cd-label { color: #eadffb; font-size: 13px; letter-spacing: .14em; text-shadow: 0 1px 14px rgba(20, 10, 60, .6); }
+.cd-cells { display: flex; gap: 8px; perspective: 420px; }
+.cd-cell { display: grid; justify-items: center; gap: 3px; }
+.cd-num {
+  position: relative; display: grid; place-items: center; min-width: 54px; padding: 6px 8px 5px; border-radius: 10px;
+  background: linear-gradient(180deg, rgba(38, 29, 96, .94) 0 50%, rgba(27, 20, 74, .94) 50% 100%);
+  border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 10px 20px -12px rgba(8, 5, 30, .8);
+  color: var(--gold); font: 500 30px/1.1 var(--latin); font-variant-numeric: lining-nums tabular-nums;
+}
+.cd-num::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(8, 5, 30, .75); box-shadow: 0 1px 0 rgba(255, 255, 255, .07); }
+.cd-num b { display: inline-block; font-weight: inherit; backface-visibility: hidden; }
+.cd-cell small { color: #d9cdee; font-size: 11.5px; }
+.countdown.urgent .cd-num { color: #ffd2da; border-color: rgba(229, 84, 107, .75); box-shadow: 0 0 20px -2px rgba(229, 84, 107, .65); }
+.countdown.urgent .cd-label { color: var(--berry-hi); }
+.cd-status {
+  padding: 9px 18px; border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px; background: rgba(22, 14, 64, .42);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #f1e8fc; font-size: 14.5px;
+}
+@media (max-width: 899px) { .hero { min-height: 800px; } }
+@media (min-width: 900px) { .hero { min-height: 860px; } }
+
+/* ══ 分頁切換列（#242 分段控制器）：滑塊帶彈性滑到新位置並改變寬度 ═══ */
+.tabs {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; padding: 12px 0 14px;
+  background: linear-gradient(180deg, var(--ground) 70%, rgba(22, 18, 58, 0));
+}
+.seg {
+  --x: 0px; --w: 0px; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%;
+  padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .06);
+}
+.seg-thumb {
+  position: absolute; left: 4px; top: 4px; bottom: 4px; width: var(--w); transform: translateX(var(--x)); border-radius: 999px;
+  background: linear-gradient(180deg, #fffafd, #f3e0ee); box-shadow: 0 8px 18px -8px rgba(255, 150, 175, .7);
+  transition: transform .45s cubic-bezier(.5, 1.5, .5, 1), width .45s cubic-bezier(.5, 1.5, .5, 1);
+}
+.seg button {
+  position: relative; z-index: 1; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: none;
+  color: var(--muted); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: color .25s ease;
+}
+.seg button[aria-selected="true"] { color: #3a2a72; }
+.cnt { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(58, 42, 114, .15); font-style: normal; font-size: 12px; }
+
+/* 兩頁之間：舊的往旁邊滑出淡出，新的從另一側滑入（#207 依方向切換） */
+.leave-l { animation: leave-l .18s ease-in both; }
+.leave-r { animation: leave-r .18s ease-in both; }
+.enter-l { animation: enter-l .4s var(--ease-out) both; }
+.enter-r { animation: enter-r .4s var(--ease-out) both; }
+@keyframes leave-l { to { opacity: 0; transform: translateX(-34px); } }
+@keyframes leave-r { to { opacity: 0; transform: translateX(34px); } }
+@keyframes enter-l { from { opacity: 0; transform: translateX(-34px); } }
+@keyframes enter-r { from { opacity: 0; transform: translateX(34px); } }
+/* 開場動畫播完之後（或切換過分頁），區塊就不再等待進場 */
+.intro-done .progress, .intro-done .card, .intro-done .foot, .intro-done .sched, .intro-done .pairs { animation: none; }
+
+/* ══ 抽籤：我抽到的題目、配對清單 ═════════════════════════════ */
+.assign {
+  display: grid; gap: 12px; margin-bottom: 18px; padding: 20px 16px 16px; text-align: center;
+  border: 1px solid var(--gold-deep); border-radius: 16px; background: linear-gradient(180deg, rgba(245, 202, 124, .15), rgba(245, 202, 124, .04));
+}
+.assign-label { color: var(--gold-deep); font-size: 13px; letter-spacing: .18em; }
+.assign-puzzle { font: 700 clamp(30px, 9vw, 40px)/1.2 var(--mono); letter-spacing: .14em; color: var(--gold); text-shadow: 0 0 26px rgba(245, 202, 124, .4); word-break: break-all; }
+.assign-hints { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; text-align: left; counter-reset: hint; }
+.assign-hints li { counter-increment: hint; padding: 9px 13px; border-radius: 11px; background: rgba(255, 255, 255, .06); color: var(--text); }
+.assign-hints li::before { content: "提示" counter(hint, cjk-ideographic); display: inline-block; margin-right: 10px; color: var(--gold-deep); font-size: 13px; }
+.assign-note { color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+.assign-note b { color: var(--text); }
+.assign-reveal { padding: 10px 14px; border-radius: 12px; background: rgba(98, 199, 149, .12); border: 1px solid rgba(98, 199, 149, .4); color: var(--holly); font-weight: 700; }
+.puzzle-locked .bopo-pad, .puzzle-locked .bopo-del { opacity: .3; pointer-events: none; }
+.puzzle-locked .bopo-show { opacity: .7; }
+
+.pairs { padding-block: 0 26px; animation: rise-card .8s var(--ease-out) 2.3s both; }
+.pairs-card { padding: 22px 18px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, rgba(43, 35, 100, .6), rgba(31, 26, 77, .6)); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
+.sec-title { color: var(--gold); font-size: 24px; line-height: 1.25; }
+.sec-sub { color: var(--muted); font-size: 14.5px; }
+.pairs-lock { display: grid; justify-items: center; gap: 10px; padding: 14px 6px 6px; text-align: center; color: var(--muted); line-height: 1.7; }
+.pairs-lock b { color: var(--gold); font-weight: 600; }
+.lock-gift { position: relative; width: 54px; height: 46px; margin-bottom: 4px; border-radius: 7px; background: linear-gradient(180deg, #f3788c, #e5546b); box-shadow: 0 10px 22px -10px rgba(229, 84, 107, .8); }
+.lock-gift::before, .lock-gift::after { content: ""; position: absolute; background: #f5ca7c; }
+.lock-gift::before { left: 50%; top: 0; bottom: 0; width: 7px; transform: translateX(-50%); }
+.lock-gift::after { left: 0; right: 0; top: 14px; height: 7px; }
+.pairs-card .sec-title { font-size: 30px; font-weight: 700; letter-spacing: .06em; }
+#pairsSub:not(:empty) { padding: 3px 14px; border: 2px solid #1d1544; border-radius: 999px; background: var(--gold); color: #1d1544; font-size: 13.5px; font-weight: 700; transform: rotate(-2deg); }
+.pair-list { position: relative; display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.pair-list::before, .pair-list::after { content: "\2726"; position: absolute; color: var(--gold); font-size: 20px; line-height: 1; pointer-events: none; }
+.pair-list::before { top: -19px; right: 6px; }
+.pair-list::after { bottom: -17px; left: 6px; font-size: 16px; color: var(--rose); }
+/* 每一對是一張「聖誕票券」：左右和撕線有半圓缺口、虛線撕線、票根上有條碼，三種配色輪流（奶油底紅票根／紅底／綠底），顏色取自頁面的莓果紅、冬青綠、雪白 */
+.pair.tk {
+  --t-ink: #1d1544; --t-cream: var(--snow); --t-red: #e5546b; --t-red-deep: #c93a52; --t-green: #1f6b4f; --stub: 84px; --r: 11px;
+  --t-bg: var(--t-cream); --t-stub: var(--t-red); --t-text: var(--t-ink); --t-head: var(--t-red-deep); --t-pill: var(--t-red); --t-on-pill: var(--t-cream);
+  --t-flag: var(--t-red); --t-on-flag: var(--t-cream); --t-bar: var(--t-cream); --t-perf: rgba(255, 255, 255, .6);
+  --t-leaf: #1f6b4f; --t-berry: #e5546b; --t-snow: #9d8af0;
+  display: block; padding: 0; color: var(--t-text); filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .5));
+}
+.pair.tk-red { --t-bg: var(--t-red); --t-stub: var(--t-cream); --t-text: var(--t-cream); --t-head: var(--t-cream); --t-pill: var(--t-cream); --t-on-pill: var(--t-red-deep);
+  --t-flag: var(--t-cream); --t-on-flag: var(--t-red-deep); --t-bar: var(--t-red-deep); --t-perf: rgba(201, 58, 82, .55); --t-leaf: #62c795; --t-berry: #f5ca7c; --t-snow: #fff; }
+.pair.tk-green { --t-bg: var(--t-green); --t-stub: var(--t-cream); --t-text: var(--t-cream); --t-head: var(--t-cream); --t-pill: var(--t-red); --t-on-pill: var(--t-cream);
+  --t-flag: var(--t-red); --t-on-flag: var(--t-cream); --t-bar: var(--t-green); --t-perf: rgba(31, 107, 79, .55); --t-leaf: #62c795; --t-berry: #e5546b; --t-snow: #fff; }
+.tk-card {
+  --px: calc(100% - var(--stub)); display: flex; min-height: 156px; border-radius: 18px; background: var(--t-bg);
+  -webkit-mask-image: radial-gradient(circle var(--r) at 0 50%, #0000 calc(var(--r) - .5px), #000 var(--r)), radial-gradient(circle var(--r) at 100% 50%, #0000 calc(var(--r) - .5px), #000 var(--r)),
+    radial-gradient(circle calc(var(--r) - 2px) at var(--px) 0, #0000 calc(var(--r) - 2.5px), #000 calc(var(--r) - 2px)), radial-gradient(circle calc(var(--r) - 2px) at var(--px) 100%, #0000 calc(var(--r) - 2.5px), #000 calc(var(--r) - 2px));
+  mask-image: radial-gradient(circle var(--r) at 0 50%, #0000 calc(var(--r) - .5px), #000 var(--r)), radial-gradient(circle var(--r) at 100% 50%, #0000 calc(var(--r) - .5px), #000 var(--r)),
+    radial-gradient(circle calc(var(--r) - 2px) at var(--px) 0, #0000 calc(var(--r) - 2.5px), #000 calc(var(--r) - 2px)), radial-gradient(circle calc(var(--r) - 2px) at var(--px) 100%, #0000 calc(var(--r) - 2.5px), #000 calc(var(--r) - 2px));
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.tk-red .tk-card { --px: var(--stub); flex-direction: row-reverse; }
+.tk-main { position: relative; display: grid; flex: 1; align-content: center; gap: 9px; min-width: 0; padding: 24px 16px 20px 22px; overflow: hidden; }
+.tk-red .tk-main { padding: 24px 22px 20px 16px; }
+.tk-main > :not(.tk-deco):not(.tk-flag) { position: relative; z-index: 1; }
+.tk-deco { position: absolute; right: -6px; bottom: -8px; width: 116px; opacity: .26; pointer-events: none; }
+.tk-deco .d-leaf { fill: var(--t-leaf); } .tk-deco .d-berry { fill: var(--t-berry); }
+.tk-deco .d-snow { stroke: var(--t-snow); stroke-width: 3; fill: none; } .tk-deco .d-cane { stroke: var(--t-berry); fill: none; }
+.tk-flag { position: absolute; top: 0; right: 14px; z-index: 2; width: 44px; height: 54px; padding-top: 7px; background: var(--t-flag); color: var(--t-on-flag); text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
+.tk-flag small { display: block; font: 700 11px/1 var(--body); letter-spacing: .12em; text-indent: .12em; }
+.tk-flag b { display: block; margin-top: 2px; font: 800 25px/1 var(--body); }
+.tk-kicker { margin: 0 0 6px; padding-right: 62px; color: var(--t-head); font: 700 12px/1.2 var(--body); letter-spacing: .26em; opacity: .9; }
+.pair-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--t-head); font: 700 26px/1.2 var(--display); -webkit-text-stroke: .7px currentColor; overflow-wrap: anywhere; }
+.pair-title .arrow { padding: 2px 12px; border-radius: 999px; background: var(--t-pill); color: var(--t-on-pill); -webkit-text-stroke: 0; font: 700 13px/1.6 var(--body); letter-spacing: .08em; white-space: nowrap; }
+.pair .pz { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0; padding: 5px 14px; border-radius: 6px; background: var(--t-pill); color: var(--t-on-pill); font: 700 17px/1.4 var(--display); letter-spacing: .16em; }
+.pair .pz svg { width: 17px; height: 17px; flex: none; }
+.pair .pz-hints { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--t-text); font-size: 14px; line-height: 1.55; }
+.pair .pz-hints li { display: flex; align-items: flex-start; gap: 9px; overflow-wrap: anywhere; }
+.pair .pz-hints li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: .55em; border-radius: 50%; background: var(--t-head); opacity: .8; }
+.tk-stub { position: relative; display: flex; flex: none; align-items: stretch; justify-content: center; gap: 8px; width: var(--stub); padding: 18px 8px; background: var(--t-stub); }
+.tk-stub::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 0; border-left: 2px dashed var(--t-perf); }
+.tk-red .tk-stub::before { left: auto; right: 0; }
+.tk-bar { width: 38px; background: repeating-linear-gradient(180deg, var(--t-bar) 0 3px, #0000 3px 5px, var(--t-bar) 5px 6px, #0000 6px 9px, var(--t-bar) 9px 13px, #0000 13px 15px, var(--t-bar) 15px 16px, #0000 16px 19px); }
+.tk-admit { color: var(--t-bar); font: 800 12px/1 var(--body); letter-spacing: .32em; writing-mode: vertical-rl; white-space: nowrap; }
+@media (max-width: 360px) {
+  .pair.tk { --stub: 58px; }
+  .tk-admit { display: none; }
+  .tk-bar { width: 34px; }
+  .tk-main { padding: 20px 10px 18px 16px; }
+  .tk-red .tk-main { padding: 20px 16px 18px 10px; }
+  .pair-title { font-size: 22px; }
+  .tk-kicker { padding-right: 52px; letter-spacing: .16em; }
+}
+.pair-list.play .pair { animation: pair-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * .09s); }
+@keyframes pair-in { from { opacity: 0; transform: translateY(10px) scale(.97); filter: blur(3px); } }
+
+/* ══ 行程頁：車站站名牌 + 時刻表（雪白卡片、深色框線，放在冬夜底色上） ═══════════ */
+.sched { --ink: #1d1544; --ink-soft: #6d669a; --rule: #d9d5ef; padding-block: 4px 30px; animation: rise-card .8s var(--ease-out) 1.9s both; }
+.sign { overflow: hidden; border: 2px solid var(--ink); border-radius: 20px; background: var(--snow); color: var(--ink); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .85); }
+.sign-board { position: relative; padding: 42px 14px 14px; text-align: center; }
+.sign-pill { position: absolute; top: 12px; left: 12px; padding: 3px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--gold); font-size: 12.5px; font-weight: 800; }
+.sign-top { margin: 0; color: var(--ink-soft); font-size: 12.5px; font-weight: 700; letter-spacing: .5em; text-indent: .5em; }
+.sign-name { margin: 4px 0 0; color: var(--ink); font: 700 38px/1.2 var(--display); letter-spacing: .14em; text-indent: .14em; -webkit-text-stroke: .8px var(--ink); overflow-wrap: anywhere; }
+.sign-sub { margin: 4px 0 0; color: var(--ink-soft); font-size: 13.5px; font-weight: 700; letter-spacing: .16em; }
+.sign-en { margin: 2px 0 0; color: var(--ink-soft); font: 11px/1.5 var(--mono); letter-spacing: .2em; opacity: .8; }
+.sign-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; padding: 4px 6px; border-top: 2px solid var(--ink); background: #342c6b; color: var(--snow); }
+.sign-bar button { min-height: 40px; padding: 0 8px; border: 0; background: none; color: inherit; font: 800 14px/1.2 var(--body); cursor: pointer; white-space: nowrap; }
+.sign-bar button:first-child { justify-self: start; } .sign-bar button:last-child { justify-self: end; }
+.sign-bar button:disabled { opacity: .35; cursor: default; }
+.sign-bar span { font: 700 12.5px/1.2 var(--mono); letter-spacing: .06em; white-space: nowrap; }
+.next-card { margin-top: 14px; padding: 15px 16px 14px; border: 2px solid var(--ink); border-radius: 18px; background: #e7e4fb; color: var(--ink); }
+.next-day { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--ink-soft); font-size: 13px; }
+.next-day i { width: 9px; height: 9px; border-radius: 50%; background: #2f9e74; box-shadow: 0 0 0 3px rgba(47, 158, 116, .25); }
+.next-day b { color: #8a5300; font: 800 23px/1 var(--mono); letter-spacing: .02em; }
+.next-label { margin: 10px 0 6px; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+.next-row { display: flex; align-items: baseline; gap: 12px; padding: 11px 12px; border-radius: 8px; border-left: 5px solid #1f6b4f; background: #cdeedd; font-weight: 800; }
+.next-row b { flex: none; color: #8a5300; font: 800 21px/1.2 var(--mono); }
+.next-row span { min-width: 0; overflow-wrap: anywhere; line-height: 1.55; }
+.next-by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; }
+.next-empty { margin: 8px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.plan-head { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px; }
+.plan-badge { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border: 2px solid var(--snow); border-radius: 10px; background: #342c6b; color: var(--snow); font: 800 19px/1 var(--mono); }
+.plan-head h3 { margin: 0; color: var(--snow); font-size: 20px; font-weight: 700; letter-spacing: .1em; }
+.plan-head p { margin: 1px 0 0; color: var(--faint); font: 10.5px/1.4 var(--mono); letter-spacing: .14em; }
+.plan-count { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sched-intro { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.range-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 9px 12px; border: 1px solid var(--line-soft); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--muted); font-size: 14px; }
+.range-bar select { width: auto; padding: 7px 30px 7px 11px; border-radius: 10px; font-size: 15px; background-position: right 10px center; font-variant-numeric: lining-nums tabular-nums; }
+.range-bar .rg-sep { color: var(--faint); }
+.range-bar .link-btn { margin-left: auto; font-size: 13.5px; }
+.day-pane { position: relative; min-height: 120px; }
+.stages { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.stage { --bar: #e5546b; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: var(--snow); color: var(--ink); }
+.stages.play .stage { animation: slot-in .45s var(--ease-out) both; animation-delay: calc(var(--i) * .09s); }
+@keyframes slot-in { from { opacity: 0; transform: translateY(10px); } }
+.stage-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 10px 14px 10px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.stage-head::before { content: ""; flex: none; align-self: stretch; width: 6px; border-radius: 4px; background: var(--bar); }
+.stage-no { font: 700 12px/1 var(--mono); letter-spacing: .08em; white-space: nowrap; opacity: .75; }
+.stage-title { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; letter-spacing: .06em; }
+.stage-date { font: 700 13.5px/1 var(--mono); white-space: nowrap; }
+.stage-arrow { width: 12px; font-size: 11px; text-align: center; }
+.stage.open .stage-head { background: #342c6b; color: var(--snow); }
+.stage-body { animation: rise-in .35s var(--ease-out) both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(-6px); } }
+.stage-stay { margin: 0; padding: 9px 16px; border-bottom: 1px solid var(--rule); background: #e3e0fa; font-size: 13.5px; }
+.stage-stay b { margin-left: 8px; }
+.tt-head { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; margin: 0 14px; padding: 12px 0 6px; border-bottom: 2px solid var(--ink); color: var(--ink-soft); font: 11.5px/1.4 var(--mono); letter-spacing: .12em; }
+.tt { margin: 0; padding: 0 0 4px; list-style: none; }
+.entry { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; align-items: start; gap: 4px 10px; margin: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.tt-time b { display: block; font: 800 18px/1.3 var(--mono); }
+.tt-time small { display: block; color: var(--ink-soft); font: 11.5px/1.5 var(--mono); }
+.tt-time em { display: inline-block; margin-top: 3px; padding: 0 7px; border-radius: 999px; background: #1f6b4f; color: var(--snow); font: 800 10.5px/1.7 var(--body); font-style: normal; letter-spacing: .1em; }
+.entry .what { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.entry .e-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 0; font-size: 12.5px; }
+.who { display: inline-block; padding: 1px 9px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--snow); color: var(--ink); font-weight: 800; white-space: nowrap; }
+.entry.fixed .who { border-color: #c93a52; background: #fde6ea; color: #a12840; }
+.entry.mine .who { border-color: #1f6b4f; background: #d8f1e5; color: #14523b; }
+.map { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border: 1.5px solid #2b4a9b; border-radius: 999px; background: #e4ecff; color: #1d3a86; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.map svg { width: 13px; height: 13px; flex: none; }
+.entry .edit { padding: 2px 11px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--snow); color: var(--ink); font: 700 12.5px/1.6 var(--body); cursor: pointer; }
+.entry .edit:hover { background: var(--gold); }
+.entry.is-next { margin: 0; padding: 12px 14px 12px 14px; background: #dff4e9; box-shadow: inset 5px 0 0 #1f6b4f; }
+.entry.is-new { animation: fresh 2.6s ease-out; }
+@keyframes fresh { from { background: #ffe8b5; } }
+.gap { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 10px; margin: 0 14px; padding: 9px 0; border-bottom: 1px dashed var(--rule); }
+.gap-label { color: var(--ink-soft); font: 12px/1.4 var(--mono); letter-spacing: .14em; }
+.gap-hours { display: flex; flex-wrap: wrap; gap: 6px; }
+.gap-hours .slot-add { min-height: 32px; padding: 0 9px; border: 1.5px dashed #a9a3d1; border-radius: 8px; background: none; color: var(--ink-soft); font: 700 12.5px/1 var(--mono); cursor: pointer; }
+.gap-hours .slot-add:hover { border-color: var(--ink); border-style: solid; color: var(--ink); background: var(--gold); }
+.gap-hours .slot-add.is-now { border: 1.5px solid #1f6b4f; background: #cdeedd; color: #14523b; }
+.tt-add { display: block; width: calc(100% - 28px); min-height: 42px; margin: 10px 14px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--gold); color: var(--ink); font: 800 14.5px/1 var(--body); letter-spacing: .08em; cursor: pointer; }
+.range-empty { margin: 0; padding: 18px 14px; color: var(--ink-soft); font-size: 14px; line-height: 1.7; text-align: center; }
+.range-empty .link-btn { color: #c93a52; }
+.sched-sync { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; margin-top: 18px; color: var(--faint); font-size: 13px; }
+.sched-sync .warn { color: #ffc76e; }
+@media (max-width: 360px) {
+  .sign-name { font-size: 30px; }
+  .sign-bar span { font-size: 11px; }
+  .sign-bar button { padding: 0 4px; font-size: 12.5px; }
+  .entry, .gap, .tt-head { grid-template-columns: 58px minmax(0, 1fr) auto; }
+  .gap, .tt-head { grid-template-columns: 58px minmax(0, 1fr); }
+  .tt-time b { font-size: 15.5px; }
+  .stage-no { display: none; }
+}
+
+/* ══ 「排行程」小視窗 ═════════════════════════════════════════ */
+.sheet { position: fixed; inset: 0; z-index: 60; display: grid; align-items: end; justify-items: center; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: rgba(6, 9, 20, .68); }
+@media (min-width: 560px) { .sheet { align-items: center; } }
+.sheet-panel { display: grid; gap: 14px; width: 100%; max-width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px 20px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); }
+.sheet-panel h2 { color: var(--gold); font-size: 23px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sheet .field { display: grid; gap: 6px; min-width: 0; }
+select {
+  width: 100%; min-width: 0; padding: 11px 36px 11px 13px; border: 1px solid var(--line); border-radius: 12px; background-color: var(--field); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23bdb5da' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center; background-size: 12px 8px;
+}
+select:focus-visible { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
+select option { background: var(--field); color: var(--text); }
+.sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sheet-actions .grow { flex: 1; }
+.btn-del { border: 1px solid rgba(229, 84, 107, .5); background: rgba(229, 84, 107, .1); color: #ffc9d2; min-height: 48px; padding: 0 20px; }
+.btn-del.armed { background: var(--berry); color: var(--on-berry); }
+.btn-del::after { display: none; }
+.sheet .btn { min-height: 48px; padding: 0 22px; }
+.card, #tl, #pairsBox, #wanted { scroll-margin-top: 78px; }
+
+/* ══ 通緝：截止了還沒填的人 ═══════════════════════════════════ */
+.wanted { padding-block: 10px 6px; }
+.poster-wrap { max-width: 560px; margin: 0 auto; filter: drop-shadow(0 18px 16px rgba(0, 0, 0, .55)); transform: rotate(-1.2deg); }
+.poster {
+  position: relative; padding: 34px 22px 26px; color: #3a2410; text-align: center;
+  background: radial-gradient(120% 90% at 50% 0%, #f8ebc8 0%, #ecd6a2 68%, #dcc088 100%);
+  box-shadow: inset 0 0 46px rgba(120, 80, 20, .3);
+  clip-path: polygon(0 1.5%, 4% 0, 9% 1.2%, 15% 0, 22% 1.4%, 30% .2%, 38% 1.3%, 47% 0, 55% 1.2%, 64% .1%, 72% 1.4%, 81% 0, 90% 1.3%, 96% .2%, 100% 1.2%, 100% 98.6%, 95% 100%, 88% 98.8%, 80% 100%, 71% 98.7%, 62% 100%, 53% 98.9%, 44% 100%, 35% 98.7%, 26% 100%, 17% 98.8%, 8% 100%, 0 98.7%);
+}
+.poster::before {
+  content: ""; position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3a8, #b8323c 55%, #6d1a22);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .45);
+}
+.poster-kicker { margin: 8px 0 0; color: #8a4a22; font: 500 14px/1 var(--latin); letter-spacing: .6em; text-indent: .6em; }
+.poster h2 { margin: 6px 0 0; color: #a3262f; font: 700 54px/1.1 var(--display); letter-spacing: .34em; text-indent: .34em; text-shadow: 1px 1px 0 rgba(255, 244, 214, .6); }
+.poster-sub { margin: 4px 0 0; color: #6b4a2a; font-size: 15px; letter-spacing: .08em; }
+.poster-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; margin: 20px 0 0; padding: 0; list-style: none; }
+.poster-names li { padding: 0 6px 3px; border-bottom: 3px double #8a4a22; color: #2a1608; font: 700 32px/1.25 var(--display); overflow-wrap: anywhere; }
+.poster-names.play li { animation: stamp .55s var(--ease-out) both; animation-delay: calc(var(--i) * .16s); }
+@keyframes stamp { from { opacity: 0; transform: scale(1.9) rotate(-9deg); filter: blur(3px); } 60% { opacity: 1; } }
+.poster-reward { margin: 20px 0 0; color: #4a3018; font-size: 14.5px; line-height: 1.85; }
+.poster-reward b { color: #a3262f; }
+.poster .btn { margin-top: 18px; }
+@media (max-width: 380px) { .poster h2 { font-size: 46px; } .poster-names li { font-size: 28px; } }
+.names span.wait { border-style: dashed; border-color: var(--line); background: transparent; color: var(--faint); }
+.nick-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 2px; color: var(--faint); font-size: 13px; }
+.nick-picks button { padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+.nick-picks button:hover, .nick-picks button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.saved-wait { margin: 0 0 14px; color: var(--gold); font-size: 14.5px; line-height: 1.7; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar" hidden>
+  <div class="wrap">
+    <span>預覽模式：填的內容只存在這個瀏覽器，不會進試算表。照 README 部署後把網址填進 API_URL 就是正式版。</span>
+    <button type="button" class="link-btn" id="demoReset">清除預覽紀錄</button>
+  </div>
+</div>
+
+<header class="hero" id="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="night" aria-hidden="true"></div>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+
+  <div class="scene" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="rays"></div>
+    <div class="sun"></div>
+    <svg class="scene-svg" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99cd2"/><stop offset="1" stop-color="#eab4c6"/></linearGradient>
+        <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6cb8"/><stop offset="1" stop-color="#6b4f9d"/></linearGradient>
+        <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7ef"/><stop offset="1" stop-color="#c7b9e6"/></linearGradient>
+        <linearGradient id="gMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2c0" stop-opacity="0"/><stop offset=".5" stop-color="#ffd2c0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd2c0" stop-opacity="0"/></linearGradient>
+        <radialGradient id="gWin" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#ffbf5e"/></radialGradient>
+        <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+        <symbol id="pine" viewBox="0 0 100 200"><path fill="currentColor" d="M50 0 L78 62 L62 62 L88 120 L68 120 L98 176 L2 176 L32 120 L12 120 L38 62 L22 62 Z"/><rect fill="currentColor" x="44" y="174" width="12" height="26"/></symbol>
+      </defs>
+
+      <!-- 遠山 -->
+      <path fill="url(#gFar)" d="M0 330 L70 290 L130 262 L190 300 L250 280 L340 196 L400 262 L450 238 L520 300 L600 262 L650 330 L700 352 L760 338 L810 232 L880 276 L940 252 L1010 300 L1090 246 L1150 280 L1200 300 L1200 520 L0 520 Z"/>
+      <g fill="#fbe3ec">
+        <path d="M306 226 L340 196 L376 232 L356 222 L342 236 L326 220 Z"/>
+        <path d="M782 256 L810 232 L840 258 L824 250 L810 262 L796 248 Z"/>
+        <path d="M110 278 L130 262 L152 282 L140 276 L128 286 L120 276 Z"/>
+        <path d="M1066 266 L1090 246 L1114 268 L1100 262 L1090 272 L1078 260 Z"/>
+      </g>
+      <g class="mist"><rect x="-40" y="296" width="1280" height="70" fill="url(#gMist)"/></g>
+
+      <!-- 中景山 -->
+      <path fill="url(#gMid)" d="M0 410 L80 372 L170 404 L260 356 L350 400 L430 372 L520 410 L610 380 L700 420 L790 384 L880 340 L960 396 L1050 366 L1130 400 L1200 380 L1200 520 L0 520 Z"/>
+      <g fill="#f2d8ea">
+        <path d="M238 372 L260 356 L284 376 L270 370 L258 382 L248 372 Z"/>
+        <path d="M856 360 L880 340 L906 364 L892 358 L880 370 L868 358 Z"/>
+        <path d="M1030 380 L1050 366 L1070 384 L1058 378 L1048 388 L1040 380 Z"/>
+      </g>
+      <g color="#573f94">
+        <use href="#pine" x="205" y="350" width="34" height="70"/><use href="#pine" x="238" y="338" width="40" height="82"/>
+        <use href="#pine" x="285" y="352" width="32" height="64"/><use href="#pine" x="318" y="360" width="30" height="60"/>
+        <use href="#pine" x="650" y="356" width="32" height="64"/><use href="#pine" x="690" y="346" width="38" height="76"/>
+        <use href="#pine" x="735" y="358" width="32" height="62"/><use href="#pine" x="780" y="350" width="36" height="70"/>
+      </g>
+      <g class="mist" style="animation-delay:-9s"><rect x="-40" y="398" width="1280" height="56" fill="url(#gMist)" opacity=".8"/></g>
+
+      <!-- 覆雪的山坡 -->
+      <path fill="url(#gHill)" d="M170 520 C 230 456 320 424 430 422 C 530 420 610 452 670 520 Z"/>
+      <ellipse cx="430" cy="432" rx="120" ry="22" fill="url(#gGlow)"/>
+
+      <!-- 小木屋 -->
+      <g transform="translate(430 432) scale(1.5)">
+        <rect x="-45" y="-42" width="90" height="42" fill="#4b3361"/>
+        <g stroke="#6a4a7c" stroke-width="1.2" opacity=".6"><path d="M-45 -30 H45 M-45 -18 H45 M-45 -6 H45"/></g>
+        <rect x="24" y="-80" width="12" height="28" fill="#3a2a58"/><rect x="22" y="-83" width="16" height="5" fill="#fbf3fa"/>
+        <circle class="smoke" cx="30" cy="-86" r="5" fill="#f5eaf5"/><circle class="smoke" cx="30" cy="-86" r="5" fill="#f5eaf5"/><circle class="smoke" cx="30" cy="-86" r="5" fill="#f5eaf5"/>
+        <path fill="#3a2a58" d="M-58 -40 L0 -82 L58 -40 Z"/>
+        <path fill="#fbf3fa" d="M-62 -38 L0 -87 L62 -38 L54 -38 L0 -76 L-54 -38 Z"/>
+        <g class="win">
+          <rect x="-34" y="-34" width="20" height="18" fill="url(#gWin)"/><rect x="14" y="-34" width="20" height="18" fill="url(#gWin)"/>
+          <rect x="-9" y="-30" width="18" height="30" fill="#ffd88a"/>
+          <g stroke="#4b3361" stroke-width="1.6"><path d="M-24 -34 V-16 M-34 -25 H-14 M24 -34 V-16 M14 -25 H34"/></g>
+        </g>
+        <path d="M-58 -38 Q -30 -26 0 -38 Q 30 -26 58 -38" fill="none" stroke="#2c2150" stroke-width="1"/>
+        <g>
+          <circle class="bulb" cx="-43.9" cy="-33.5" r="2.6" fill="#e5546b"/><circle class="bulb" cx="-29.5" cy="-32" r="2.6" fill="#ffd97a"/>
+          <circle class="bulb" cx="-14.9" cy="-33.5" r="2.6" fill="#ffffff"/><circle class="bulb" cx="14.9" cy="-33.5" r="2.6" fill="#62c795"/>
+          <circle class="bulb" cx="29.5" cy="-32" r="2.6" fill="#e5546b"/><circle class="bulb" cx="43.9" cy="-33.5" r="2.6" fill="#ffd97a"/>
+        </g>
+      </g>
+
+      <!-- 聖誕樹 -->
+      <g transform="translate(560 440) scale(1.4)">
+        <rect x="-5" y="-2" width="10" height="10" fill="#4b3361"/>
+        <path fill="#226a4e" d="M-34 0 L0 -50 L34 0 Z"/><path fill="#287a5b" d="M-27 -30 L0 -76 L27 -30 Z"/><path fill="#2f8764" d="M-20 -58 L0 -100 L20 -58 Z"/>
+        <g>
+          <circle class="bulb" cx="-14" cy="-12" r="2.8" fill="#e5546b"/><circle class="bulb" cx="12" cy="-20" r="2.8" fill="#ffd97a"/>
+          <circle class="bulb" cx="-6" cy="-40" r="2.8" fill="#ffffff"/><circle class="bulb" cx="10" cy="-50" r="2.8" fill="#e5546b"/>
+          <circle class="bulb" cx="-5" cy="-70" r="2.8" fill="#ffd97a"/><circle class="bulb" cx="4" cy="-82" r="2.8" fill="#6f88dc"/>
+        </g>
+        <circle class="star-glow" cx="0" cy="-104" r="11" fill="#ffd97a"/>
+        <path fill="#ffe08a" d="M0 -113 L2.5 -105.5 L10 -105.5 L4 -101 L6.5 -93.5 L0 -98 L-6.5 -93.5 L-4 -101 L-10 -105.5 L-2.5 -105.5 Z"/>
+      </g>
+      <!-- 樹下的禮物 -->
+      <g>
+        <rect x="523" y="428" width="20" height="14" fill="#e5546b"/><rect x="531" y="428" width="4" height="14" fill="#ffd97a"/><rect x="523" y="433" width="20" height="3" fill="#ffd97a"/>
+        <rect x="546" y="432" width="16" height="10" fill="#3f9c72"/><rect x="552" y="432" width="4" height="10" fill="#e5546b"/>
+        <rect x="594" y="426" width="22" height="16" fill="#e9b85f"/><rect x="603" y="426" width="4" height="16" fill="#e5546b"/><rect x="594" y="432" width="22" height="3" fill="#e5546b"/>
+      </g>
+
+      <!-- 前景：暗色的雪地與松樹剪影，融進頁面底色 -->
+      <g color="#1a1545">
+        <use href="#pine" x="-10" y="262" width="84" height="238"/><use href="#pine" x="58" y="302" width="60" height="200"/><use href="#pine" x="116" y="346" width="46" height="160"/>
+        <use href="#pine" x="1118" y="268" width="82" height="236"/><use href="#pine" x="1062" y="318" width="56" height="186"/><use href="#pine" x="1010" y="358" width="44" height="152"/>
+        <use href="#pine" x="1172" y="312" width="50" height="200"/>
+      </g>
+      <path fill="#16123a" d="M0 478 C 150 456 280 482 430 474 C 560 468 640 484 760 470 C 900 454 1040 482 1200 462 L1200 540 L0 540 Z"/>
+      <path fill="none" stroke="#7a66b4" stroke-width="1.5" opacity=".55" d="M0 478 C 150 456 280 482 430 474 C 560 468 640 484 760 470 C 900 454 1040 482 1200 462"/>
+    </svg>
+  </div>
+
+  <div class="scene-night" aria-hidden="true"></div>
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <div class="wrap-in">
+      <div class="hero-copy">
+        <p class="eyebrow" id="eyebrow" hidden></p>
+        <h1 class="title" id="title">交換禮物</h1>
+        <p class="tagline" id="tagline" hidden></p>
+        <div class="meta" id="meta"></div>
+        <div class="hero-actions">
+          <div class="countdown" id="countdown" hidden>
+            <span class="cd-label" id="cdLabel">距離題目截止</span>
+            <div class="cd-cells" id="cdCells" role="timer" aria-live="off">
+              <span class="cd-cell"><span class="cd-num"><b id="cdD">00</b></span><small>天</small></span>
+              <span class="cd-cell"><span class="cd-num"><b id="cdH">00</b></span><small>時</small></span>
+              <span class="cd-cell"><span class="cd-num"><b id="cdM">00</b></span><small>分</small></span>
+              <span class="cd-cell"><span class="cd-num"><b id="cdS">00</b></span><small>秒</small></span>
+            </div>
+            <p class="cd-status" id="cdStatus" hidden></p>
+          </div>
+          <div class="hero-cta"><button type="button" class="btn btn-snow" id="ctaStart">開始出題</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="切換頁面">
+  <div class="wrap">
+    <div class="seg" id="pageSeg" role="tablist">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tabPuzzle" data-page="puzzle" aria-selected="true">出題</button>
+      <button type="button" role="tab" id="tabSchedule" data-page="schedule" aria-selected="false">行程<i class="cnt" id="schedCount" hidden></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page" id="pagePuzzle" role="tabpanel" aria-labelledby="tabPuzzle">
+<section class="progress wrap" aria-labelledby="progressText">
+  <div class="gifts" id="gifts" role="img"></div>
+  <p class="progress-text" id="progressText">載入中…</p>
+  <div class="names" id="names"></div>
+</section>
+
+<section class="wanted wrap" id="wanted" aria-labelledby="wantedTitle" hidden>
+  <div class="poster-wrap">
+    <div class="poster">
+      <p class="poster-kicker">WANTED</p>
+      <h2 id="wantedTitle">通緝</h2>
+      <p class="poster-sub">還沒交出注音題目的人</p>
+      <ul class="poster-names" id="wantedNames"></ul>
+      <p class="poster-reward">懸賞：一份注音題目和 2 個提示。<br>他們填完之前，<b>不會抽籤，也不會公布配對清單</b>。</p>
+      <button type="button" class="btn btn-go" id="wantedGo">我就是被通緝的人，現在補填</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="card">
+
+    <div id="fatal" hidden>
+      <div class="card-head"><h2 class="card-title">表單暫時打不開</h2></div>
+      <p class="msg msg-bad" id="fatalText" role="alert"></p>
+    </div>
+
+    <!-- 已經填過（這台裝置） -->
+    <div id="viewSaved" hidden>
+      <div class="done-head">
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h2 class="done-title" id="savedTitle">你已經填好了</h2>
+      </div>
+      <p class="saved-wait" id="savedWait" hidden></p>
+      <div class="assign" id="assignBox" hidden></div>
+      <div class="code-box">
+        <p class="code-label">你的密碼</p>
+        <p class="code-value" id="savedCode"></p>
+        <p class="code-why">想修改題目時要用這組密碼。<b>還沒截圖的話現在截一張。</b></p>
+      </div>
+      <div class="btn-row" style="margin-top:18px">
+        <button type="button" class="btn btn-ghost" id="goEdit">修改我的題目</button>
+        <button type="button" class="btn btn-ghost" id="copyCode">複製密碼</button>
+      </div>
+      <p class="foot-note" style="margin-top:14px">
+        不是你填的？<button type="button" class="link-btn" id="notMe">我要填自己的一份</button>
+      </p>
+    </div>
+
+    <!-- 送出成功 -->
+    <div id="viewDone" hidden>
+      <div class="done-head">
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h2 class="done-title" id="doneTitle">收到了！</h2>
+      </div>
+      <div class="code-box">
+        <p class="code-label">你的密碼</p>
+        <p class="code-value" id="doneCode"></p>
+      </div>
+      <div class="warn-strip" style="margin-top:14px">
+        <span aria-hidden="true">📸</span>
+        <span><b>現在截圖存起來。</b>之後想修改自己的題目要用這組密碼，弄丟了只能找主揪。</span>
+      </div>
+      <p class="code-why" style="margin-top:14px">山上收訊不好，記得存成相簿裡的圖片，不要只留在這個頁面。</p>
+      <div class="btn-row" style="margin-top:18px">
+        <button type="button" class="btn btn-go" id="doneCopy">複製密碼</button>
+        <button type="button" class="btn btn-ghost" id="doneEdit">再改一下</button>
+        <button type="button" class="btn btn-go" id="doneAssign" hidden>看我抽到的題目</button>
+      </div>
+    </div>
+
+    <!-- 截止／額滿 -->
+    <div id="viewClosed" hidden>
+      <div class="card-head">
+        <h2 class="card-title" id="closedTitle">已經收齊了</h2>
+        <p class="card-sub" id="closedText"></p>
+      </div>
+      <details class="recall">
+        <summary id="closedSummary">我有密碼，想看自己填了什麼</summary>
+        <div class="recall-body">
+          <label class="sr" for="recallCode2">密碼</label>
+          <input id="recallCode2" class="code-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 碼密碼">
+          <button type="button" class="btn btn-ghost" data-recall>叫出我的清單</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- 表單 -->
+    <div id="viewForm" hidden>
+      <div class="card-head">
+        <h2 class="card-title" id="formTitle">我的注音題目</h2>
+        <p class="card-sub" id="formSub">把想要的東西出成謎題</p>
+      </div>
+
+      <ul class="rules" id="rules"></ul>
+
+      <form class="form" id="form" novalidate>
+        <div class="field">
+          <label class="field-label" for="nick"><b>你</b>暱稱</label>
+          <input id="nick" name="nick" type="text" maxlength="20" autocomplete="nickname" placeholder="大家認得出來的名字，例如 小美" enterkeyhint="next">
+          <div class="nick-picks" id="nickPicks" hidden></div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="puzzle"><b>題</b>你的注音題目</label>
+          <div class="bopo-show">
+            <input id="puzzle" name="puzzle" class="bopo-field" type="text" inputmode="none"
+                   maxlength="12" autocomplete="off" spellcheck="false" placeholder="點下面的注音拼出來">
+            <button type="button" class="bopo-del" id="bopoDel" aria-label="刪掉最後一個注音">⌫</button>
+          </div>
+          <div class="bopo-pad" id="bopoPad"></div>
+          <p class="bopo-hint">每個字取第一個注音符號就好。<b>保溫瓶 → ㄅㄨㄆ</b>、<b>藍牙耳機 → ㄌㄧㄦㄐ</b></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="h1"><b>一</b>提示一</label>
+          <input id="h1" name="h1" type="text" maxlength="40" autocomplete="off" placeholder="它是什麼類型的東西？" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label class="field-label" for="h2"><b>二</b>提示二</label>
+          <input id="h2" name="h2" type="text" maxlength="40" autocomplete="off" placeholder="什麼時候、什麼場合會用到？" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label class="field-label" for="h3"><b>三</b>提示三（選填）</label>
+          <input id="h3" name="h3" type="text" maxlength="40" autocomplete="off" placeholder="再給一個線索，幫他縮小範圍" enterkeyhint="done">
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="msg msg-bad" id="formMsg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-go btn-block" id="submitBtn">送出</button>
+        <p class="foot-note" id="formFoot">送出後會拿到一組密碼，記得截圖</p>
+      </form>
+
+      <details class="recall" id="recallBox">
+        <summary>我之前填過，想修改</summary>
+        <div class="recall-body">
+          <label class="sr" for="recallCode">密碼</label>
+          <input id="recallCode" class="code-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="6 碼密碼">
+          <button type="button" class="btn btn-ghost" data-recall>叫出我的清單</button>
+          <p class="foot-note">密碼忘了就找主揪，他可以幫你處理。</p>
+        </div>
+      </details>
+    </div>
+
+  </div>
+</main>
+
+<section class="pairs wrap" id="pairsBox" aria-labelledby="pairsTitle">
+  <div class="pairs-card">
+    <div class="sec-head">
+      <h2 class="sec-title" id="pairsTitle">配對清單</h2>
+      <p class="sec-sub" id="pairsSub"></p>
+    </div>
+    <div id="pairsBody"></div>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  公布配對之前，題目和提示只有抽到的人看得到。<br>暱稱大家都看得到；公布之後，配對清單會連題目和提示一起公開，那時候誰出了哪一題大家就都知道了。
+</footer>
+</div>
+
+<div class="page" id="pageSchedule" role="tabpanel" aria-labelledby="tabSchedule" hidden>
+  <section class="sched wrap" aria-labelledby="signTitle">
+    <div class="sign">
+      <div class="sign-board">
+        <span class="sign-pill" id="signPill">行程</span>
+        <p class="sign-top" id="signTop">下一站</p>
+        <h2 class="sign-name" id="signTitle">行程</h2>
+        <p class="sign-sub" id="signSub"></p>
+        <p class="sign-en">NEW YEAR TRIP・TIMETABLE</p>
+      </div>
+      <div class="sign-bar">
+        <button type="button" id="signPrev" disabled>◀</button>
+        <span id="signMid"></span>
+        <button type="button" id="signNext" disabled>▶</button>
+      </div>
+    </div>
+    <div class="next-card" id="nextCard" hidden></div>
+    <div class="plan-head">
+      <span class="plan-badge" id="planBadge" aria-hidden="true">3</span>
+      <div><h3>每日安排</h3><p>DAILY PLAN・TIMETABLE</p></div>
+      <span class="plan-count" id="planCount"></span>
+    </div>
+    <p class="sched-intro">點「空檔」的時間就能排行程，可以選開始和結束、附上 Google 地圖連結。自己排的可以改、可以刪。</p>
+    <div class="range-bar" id="rangeBar" role="group" aria-label="只看某個時段">
+      <span>只看</span>
+      <select id="rgFrom" aria-label="從幾點開始看"></select>
+      <span class="rg-sep">到</span>
+      <select id="rgTo" aria-label="看到幾點為止"></select>
+      <button type="button" class="link-btn" id="rgClear" hidden>看全部</button>
+    </div>
+    <div class="day-pane" id="dayPane"><ol class="stages" id="tl"></ol></div>
+    <p class="sched-sync"><span id="schedSync">載入中…</span><button type="button" class="link-btn" id="schedRefresh">重新整理</button></p>
+  </section>
+  <footer class="foot wrap">
+    時間以整點為單位，例如 15:00–17:00。自己排的可以改、可以刪（要用排的時候那支手機或瀏覽器）。<br>「主揪提醒」是民宿須知裡的重點，不能改。
+  </footer>
+</div>
+
+<div class="sheet" id="schedSheet" role="dialog" aria-modal="true" aria-labelledby="sfTitle" hidden>
+  <form class="sheet-panel" id="schedForm" novalidate>
+    <h2 id="sfTitle">排行程</h2>
+    <div class="field"><label class="field-label" for="sfDay">日期</label><select id="sfDay"></select></div>
+    <div class="row2">
+      <div class="field"><label class="field-label" for="sfStart">開始</label><select id="sfStart"></select></div>
+      <div class="field"><label class="field-label" for="sfEnd">結束</label><select id="sfEnd"></select></div>
+    </div>
+    <div class="field"><label class="field-label" for="sfNick">暱稱</label><input id="sfNick" type="text" maxlength="20" autocomplete="nickname" placeholder="大家認得出來的名字"></div>
+    <div class="field"><label class="field-label" for="sfText">要做什麼</label><textarea id="sfText" rows="3" maxlength="80" placeholder="例如：去全聯買烤肉食材和飲料"></textarea></div>
+    <div class="field"><label class="field-label" for="sfMap">Google 地圖連結（選填）</label><input id="sfMap" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="300" placeholder="在 Google 地圖按「分享」，把連結貼這裡"></div>
+    <div class="hp" aria-hidden="true"><label for="sfWebsite">Website</label><input id="sfWebsite" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="msg msg-bad" id="sfMsg" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-del" id="sfDelete" hidden>刪除</button>
+      <span class="grow"></span>
+      <button type="button" class="btn btn-ghost" id="sfCancel">取消</button>
+      <button type="submit" class="btn btn-go" id="sfSave">排進去</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast off" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="boot"><?!= bootJson ?></script>
+<script>
+(function () {
+  'use strict';
+
+  /* 網頁放在 GitHub Pages 等其他網站時，把 Apps Script 網址（…/exec）貼在這裡。
+     留空＝預覽模式（資料只存在這個瀏覽器）。直接用 Apps Script 開這個網頁時不會用到這一行。 */
+  const API_URL = 'https://script.google.com/macros/s/AKfycby959_prE3VIBjYRc6VAPeeMbaChpx_V6lz9YANKQzrgxwokfx4TRTLnUAE-VLJkkkN/exec';
+
+  const DEMO_VERSION = 5;
+  const DEMO_COUPLES = [['山青', '奧斯卡'], ['泡泡', '葡萄']];
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  const esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  const tidyCode = function (s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); };
+
+  // 注音符號 ㄅ(U+3105) 到 ㄩ(U+3129)，照傳統的聲母→介音→韻母順序排
+  const BOPOMOFO = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ';
+  const tidyBopo = function (s) {
+    return Array.from(String(s || '')).filter(function (ch) {
+      const c = ch.charCodeAt(0);
+      return c >= 0x3105 && c <= 0x3129;
+    }).slice(0, 12).join('');
+  };
+
+  const store = {
+    get: function (key, fallback) {
+      try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 無痕模式存不了，不影響送出 */ }
+    },
+    remove: function (key) {
+      try { localStorage.removeItem(key); } catch (e) { /* 同上 */ }
+    },
+  };
+
+  class UserError extends Error {}
+
+  /* ── 資料來源 ─────────────────────────────── */
+
+  function gasApi() {
+    const call = function (fn, arg) {
+      return new Promise(function (resolve, reject) {
+        const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+        if (arg === undefined) runner[fn](); else runner[fn](arg);
+      });
+    };
+    return {
+      mode: 'live',
+      board: function () { return call('getBoard'); },
+      submit: function (d) { return call('submitWishes', d); },
+      load: function (d) { return call('loadWishes', d); },
+      update: function (d) { return call('updateWishes', d); },
+      assignment: function (d) { return call('getAssignment', d); },
+      schedule: function () { return call('getSchedule'); },
+      schedAdd: function (d) { return call('addScheduleItem', d); },
+      schedUpdate: function (d) { return call('updateScheduleItem', d); },
+      schedDelete: function (d) { return call('deleteScheduleItem', d); },
+    };
+  }
+
+  function urlApi(url) {
+    const asJson = function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    };
+    const post = function (action, payload) {
+      return fetch(url, {
+        method: 'POST',
+        credentials: 'omit', // 不帶 Google 登入資訊：多帳號的手機也不會被導到 /u/1/ 而出錯
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 簡單請求，Apps Script 不必處理 CORS 預檢
+        body: JSON.stringify({ action: action, payload: payload }),
+      }).then(asJson);
+    };
+    return {
+      mode: 'live',
+      board: function () { return fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 'action=board', { credentials: 'omit' }).then(asJson); },
+      submit: function (d) { return post('submit', d); },
+      load: function (d) { return post('load', d); },
+      update: function (d) { return post('update', d); },
+      assignment: function (d) { return post('assignment', d); },
+      schedule: function () { return fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + 'action=schedule', { credentials: 'omit' }).then(asJson); },
+      schedAdd: function (d) { return post('sched-add', d); },
+      schedUpdate: function (d) { return post('sched-update', d); },
+      schedDelete: function (d) { return post('sched-delete', d); },
+    };
+  }
+
+  function demoApi() {
+    let db = store.get('gift-demo', null);
+    if (!db || db.v !== DEMO_VERSION) db = { v: DEMO_VERSION, rows: [], pairs: [], sched: null };
+    if (!db.sched) db.sched = demoSeedSchedule();
+    const save = function () { store.set('gift-demo', db); };
+    const later = function (ms, fn) { return new Promise(function (r) { setTimeout(function () { r(fn()); }, ms); }); };
+    const label = function (i) { return String.fromCharCode(65 + i); };
+    const revealed = function () { return db.pairs.length > 0 && Date.now() >= demoEvent().revealMs; };
+    const missingOf = function () {
+      const ev = demoEvent();
+      return ev.roster.length && !db.pairs.length ? ev.roster.filter(function (n) { return !db.rows.some(function (r) { return nickKey(r.nick) === nickKey(n); }); }) : [];
+    };
+    const board = function () {
+      const ev = demoEvent();
+      // 有名單：全部填完才抽（遲到的人補填完才會抽）；沒有名單：截止後用已經填好的人抽
+      const due = ev.roster.length ? !missingOf().length : !!(ev.deadlineMs && Date.now() > ev.deadlineMs);
+      if (!db.pairs.length && db.rows.length >= 2 && due) { db.pairs = demoDraw(db.rows); save(); }
+      const pairs = revealed() ? db.pairs.map(function (p) {
+        const g = db.rows[p.g], r = db.rows[p.r];
+        return { giver: g.nick, receiver: r.nick, label: label(p.r), puzzle: r.puzzle, hints: [r.h1, r.h2, r.h3].filter(Boolean) };
+      }) : [];
+      return { ok: true, event: ev, count: db.rows.length,
+        names: db.rows.map(function (r) { return r.nick; }).filter(Boolean),
+        missing: missingOf(),
+        full: ev.roster.length ? !missingOf().length : db.rows.length >= ev.people, drawn: db.pairs.length > 0, revealed: revealed(), pairs: pairs, serverTime: Date.now() };
+    };
+    const find = function (code) { return db.rows.filter(function (r) { return r.code === tidyCode(code); })[0]; };
+    const schedule = function () {
+      const ev = demoEvent();
+      return { days: demoDays(ev), items: db.sched.map(function (it) {
+        return { id: it.id, row: 0, day: it.day, hour: it.hour, end: it.end > it.hour ? it.end : it.hour + 1, nick: it.nick, text: it.text, fixed: !!it.fixed, map: it.map || '' };
+      }) };
+    };
+    const slotCheck = function (d) {
+      if (!String(d.nick || '').trim()) return '請填暱稱，大家才知道是誰排的。';
+      if (!String(d.text || '').trim()) return '請寫下要做什麼。';
+      const day = demoDays(demoEvent()).filter(function (x) { return x.key === d.day; })[0];
+      if (!day) return '這一天不在行程範圍內。';
+      if (!(d.hour >= day.from && d.hour < day.to)) return '這個時段不在行程範圍內。';
+      const end = d.end === undefined || d.end === '' ? d.hour + 1 : Number(d.end);
+      if (!(end > d.hour && end <= day.to)) return '結束時間要晚於開始時間，而且不能超過這一天排到的時間。';
+      if (!parseMap(d.map).ok) return MAP_ERROR;
+      for (let h = d.hour; h < end; h++) {
+        const n = db.sched.filter(function (x) { return x.id !== d.id && x.day === d.day && x.hour <= h && h < (x.end > x.hour ? x.end : x.hour + 1); }).length;
+        if (n >= 8) return String(h).padStart(2, '0') + ':00 這個小時已經排了 8 項，換個時段吧。';
+      }
+      return '';
+    };
+    const rid = function () { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); };
+    return {
+      mode: 'demo',
+      initial: board,
+      initialSchedule: schedule,
+      board: function () { return later(200, board); },
+      submit: function (d) {
+        return later(600, function () {
+          const bad = check(d);
+          if (bad) return { ok: false, error: bad };
+          const ev = demoEvent();
+          if (ev.roster.length) {
+            const hit = ev.roster.filter(function (n) { return nickKey(n) === nickKey(d.nick); })[0];
+            if (!hit) return { ok: false, error: '暱稱要用名單上的名字：' + ev.roster.join('、') + '。' };
+            d.nick = hit;
+            if (ev.deadlineMs && Date.now() > ev.deadlineMs && missingOf().indexOf(hit) < 0) return { ok: false, error: '填寫已經截止了，想補填的話直接跟主揪說。' };
+          } else if (db.rows.length >= ev.people) return { ok: false, error: '已經收滿 ' + ev.people + ' 份了。' };
+          if (db.pairs.length) return { ok: false, error: '抽籤已經完成了，沒辦法再加入。晚到的話直接跟主揪說。' };
+          let code = '';
+          const abc = 'ACDEFHJKMNPQRTUWXY34679';
+          for (let i = 0; i < 6; i++) code += abc.charAt(Math.floor(Math.random() * abc.length));
+          db.rows.splice(Math.floor(Math.random() * (db.rows.length + 1)), 0, Object.assign({ code: code }, d));
+          if (db.rows.length >= 2 && (ev.roster.length ? !missingOf().length : db.rows.length >= ev.people)) db.pairs = demoDraw(db.rows);   // 到齊就自動抽籤
+          save();
+          return { ok: true, code: code, board: board() };
+        });
+      },
+      load: function (d) {
+        return later(400, function () {
+          const hit = find(d.code);
+          if (!hit) return { ok: false, error: '找不到這組密碼。檢查一下有沒有打錯，真的忘了就找主揪。' };
+          return { ok: true, wishes: { nick: hit.nick, puzzle: hit.puzzle, h1: hit.h1, h2: hit.h2, h3: hit.h3 }, board: board() };
+        });
+      },
+      update: function (d) {
+        return later(500, function () {
+          const bad = check(d);
+          if (bad) return { ok: false, error: bad };
+          const hit = find(d.code);
+          if (!hit) return { ok: false, error: '找不到這組密碼。' };
+          const rn = demoEvent().roster.filter(function (n) { return nickKey(n) === nickKey(d.nick); })[0];
+          if (demoEvent().roster.length && !rn) return { ok: false, error: '暱稱要用名單上的名字：' + demoEvent().roster.join('、') + '。' };
+          if (rn) d.nick = rn;
+          if (db.pairs.length && d.puzzle !== hit.puzzle) return { ok: false, error: '抽籤已經完成了，注音題目不能再改（已經有人在準備了）。提示和暱稱還可以補充。' };
+          ['nick', 'puzzle', 'h1', 'h2', 'h3'].forEach(function (k) { hit[k] = d[k]; });
+          save();
+          return { ok: true, board: board() };
+        });
+      },
+      assignment: function (d) {
+        return later(300, function () {
+          const me = find(d.code);
+          if (!me) return { ok: false, error: '找不到這組密碼。檢查一下有沒有打錯，真的忘了就找主揪。' };
+          if (!db.pairs.length) return { ok: true, drawn: false, assignment: null, board: board() };
+          const idx = db.rows.indexOf(me);
+          const p = db.pairs.filter(function (x) { return x.g === idx; })[0];
+          const t = p && db.rows[p.r];
+          return { ok: true, drawn: true, board: board(),
+            assignment: t ? { label: label(p.r), puzzle: t.puzzle, h1: t.h1, h2: t.h2, h3: t.h3, recipient: revealed() ? t.nick : '' } : null };
+        });
+      },
+      schedule: function () { return later(200, function () { return { ok: true, schedule: schedule(), serverTime: Date.now() }; }); },
+      schedAdd: function (d) {
+        return later(450, function () {
+          const bad = slotCheck(d);
+          if (bad) return { ok: false, error: bad };
+          const it = { id: rid(), token: rid(), day: d.day, hour: Number(d.hour), end: d.end === undefined || d.end === '' ? Number(d.hour) + 1 : Number(d.end),
+                       map: parseMap(d.map).url, nick: String(d.nick).trim(), text: String(d.text).trim(), fixed: false };
+          db.sched.push(it);
+          save();
+          return { ok: true, id: it.id, token: it.token, schedule: schedule() };
+        });
+      },
+      schedUpdate: function (d) {
+        return later(450, function () {
+          const bad = slotCheck(d);
+          if (bad) return { ok: false, error: bad };
+          const it = db.sched.filter(function (x) { return x.id === d.id; })[0];
+          if (!it) return { ok: false, error: '這一筆已經不在行程上了。' };
+          if (it.fixed || !it.token || it.token !== d.token) return { ok: false, error: '只能改自己排的行程喔。' };
+          it.day = d.day; it.hour = Number(d.hour); it.nick = String(d.nick).trim(); it.text = String(d.text).trim();
+          it.end = d.end === undefined || d.end === '' ? it.hour + 1 : Number(d.end); it.map = parseMap(d.map).url;
+          save();
+          return { ok: true, schedule: schedule() };
+        });
+      },
+      schedDelete: function (d) {
+        return later(450, function () {
+          const it = db.sched.filter(function (x) { return x.id === d.id; })[0];
+          if (!it) return { ok: false, error: '這一筆已經不在行程上了。' };
+          if (it.fixed || !it.token || it.token !== d.token) return { ok: false, error: '只能刪自己排的行程喔。' };
+          db.sched = db.sched.filter(function (x) { return x.id !== d.id; });
+          save();
+          return { ok: true, removed: it.text, schedule: schedule() };
+        });
+      },
+    };
+    function check(d) {
+      if (!String(d.nick || '').trim()) return '請填暱稱，大家才知道還有誰沒填。';
+      if (db.rows.some(function (r) { return String(r.nick).trim() === String(d.nick).trim() && r.code !== d.code; })) return '這個暱稱已經有人用了，換一個。';
+      if (!tidyBopo(d.puzzle)) return '注音題目要用注音符號，例如「保溫瓶」寫成 ㄅㄨㄆ。';
+      const h = [d.h1, d.h2, d.h3].map(function (x) { return String(x || '').trim(); });
+      if (!h[0] || !h[1]) return '至少要寫兩個提示，不然別人解不出來。';
+      if (h[0] === h[1] || (h[2] && (h[2] === h[0] || h[2] === h[1]))) return '提示不要重複，每一個都要給到不一樣的線索。';
+      return '';
+    }
+  }
+
+  // 預覽用：隨機排列，沒有人抽到自己，也沒有情侶互抽（排不出來才放寬）
+  function demoDraw(rows) {
+    const n = rows.length;
+    const partner = function (i, k) {
+      return DEMO_COUPLES.some(function (c) { return c.some(function (x) { return nickKey(x) === nickKey(rows[i].nick); }) && c.some(function (x) { return nickKey(x) === nickKey(rows[k].nick); }); });
+    };
+    for (let strict = 1; strict >= 0; strict--) {
+      for (let attempt = 0; attempt < 800; attempt++) {
+        const a = Array.from({ length: n }, function (_, i) { return i; });
+        for (let i = n - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[k]; a[k] = t; }
+        if (a.every(function (v, i) { return v !== i && !(strict && partner(i, v)); })) return a.map(function (r, g) { return { g: g, r: r }; });
+      }
+    }
+    return Array.from({ length: n }, function (_, g) { return { g: g, r: (g + 1) % n }; });
+  }
+
+  function demoDays(ev) {
+    const out = [];
+    const base = Date.parse('2027-01-01T12:00:00+08:00');
+    for (let i = 0; i < 3; i++) {
+      const ms = base + i * 86400000;
+      const p = new Date(ms + 8 * 3600000);
+      const key = p.getUTCFullYear() + '/' + String(p.getUTCMonth() + 1).padStart(2, '0') + '/' + String(p.getUTCDate()).padStart(2, '0');
+      out.push({ key: key, dateMs: ms, from: i === 0 ? 8 : 7, to: i === 2 ? 14 : 24 });
+    }
+    return out;
+  }
+
+  function demoSeedSchedule() {
+    const mk = function (day, hour, text) { return { id: 'seed-' + day + hour, token: '', day: day, hour: hour, nick: '主揪提醒', text: text, fixed: true }; };
+    return [
+      mk('2027/01/01', 15, '入住：15:00 之後才能進房。車停在左邊黃色柵欄的暫停區，鑰匙在信箱（密碼看民宿須知），領完記得拍照給房東'),
+      mk('2027/01/01', 17, '天黑前開上山：山路沒路燈、路窄、不好會車。16:30–18:30 是蚊子時間，先擦防蚊液'),
+      mk('2027/01/01', 19, '交換禮物（暫定）：在室內進行，輪流拆禮物、說說看這題當初是怎麼解的'),
+      mk('2027/01/01', 21, '21:30 前結束戶外活動：移到室內、關窗開冷氣、音量放小（房東會打電話提醒）'),
+      mk('2027/01/03', 10, '退房前整理：餐具洗好晾乾、垃圾分類打包放屋外、廚餘包好放加蓋垃圾桶；鑰匙遙控器放回信箱並拍照給房東（退房時間 10:30 或 11:00，待確認）'),
+    ];
+  }
+
+  function demoEvent() {
+    return {
+      eyebrow: '2027 跨年 · 苗栗包棟', title: '跨年交換禮物',
+      tagline: '把你想要的東西寫成注音謎題，再給幾個提示。抽到你的人要自己解。',
+      date: '2027/01/01', place: '苗栗苑裡 · 包棟民宿', people: 7,
+      budgetLow: 800, budgetHigh: 1000, host: '',
+      rules: '暱稱大家都看得到（進度和行程頁都會顯示），寫大家認得出來的名字\n' +
+        '注音用縮寫，每個字取第一個注音符號：保溫瓶 → ㄅㄨㄆ、藍牙耳機 → ㄌㄧㄦㄐ\n' +
+        '沒有正確答案可以對，抽到你的人解讀成什麼就買什麼，所以提示要寫得讓別人猜得到\n' +
+        '提示不要直接把答案寫出來，也不要只有你自己看得懂\n' +
+        '預算 800–1000，請照這個價位想，太貴太便宜都會讓準備的人為難\n' +
+        '抽籤時不會抽到自己，情侶／夫妻也不會抽到彼此\n' +
+        '名單上的人全部填好才會抽籤；截止了還沒填的人會被通緝在網頁上\n' +
+        '抽完之後，公布配對的時間一到，網頁上大家都看得到「誰送誰」',
+      tz: 'Asia/Taipei', dateMs: Date.parse('2027-01-01T00:00:00+08:00'),
+      roster: ['山青', '奧斯卡', '泡泡', '葡萄', '阿酋', 'ㄏㄨ', '15'],
+      deadlineMs: Date.parse('2026-11-20T23:59:00+08:00'),
+      revealMs: Date.parse('2026-11-21T00:00:00+08:00'),
+    };
+  }
+
+  const hasGas = typeof google !== 'undefined' && google.script && google.script.run;
+  const api = hasGas ? gasApi() : API_URL ? urlApi(API_URL) : demoApi();
+
+  /* ── 狀態 ─────────────────────────────────── */
+
+  const state = {
+    board: null,
+    code: String(store.get('gift-code', '') || ''),  // 這台裝置填過的密碼
+    editing: false,                                   // 表單是「修改」模式嗎
+    busy: false,
+    skew: 0,
+    eventKey: '',
+    page: '',                                         // puzzle／schedule
+    sched: null, day: 0, dayChosen: false, dayOpen: true, nowKey: '',      // 行程
+    mineSched: store.get('gift-sched-mine', {}),      // 自己排的行程：ID → 編輯碼
+    range: store.get('gift-sched-range', null),       // 行程頁「只看某個時段」：{ from, to }，沒選＝全部
+    schedFresh: {}, schedRendered: false, schedDirty: false, dlg: null, dlgOpen: false, schedBusy: false,
+    assign: null, pinDone: false, pairsPlayed: false, closedKey: '', revealTried: 0, drawTried: 0,
+  };
+  const now = function () { return Date.now() + state.skew; };
+
+  // 把伺服器回來的資料整理成頁面用的樣子
+  function normBoard(b, fallbackEvent) {
+    const ev = Object.assign({}, b.event || fallbackEvent || {});
+    ev.roster = Array.isArray(ev.roster) ? ev.roster.map(function (n) { return String(n || ''); }).filter(Boolean) : [];
+    return {
+      event: ev,
+      count: Math.max(0, parseInt(b.count, 10) || 0),
+      names: (b.names || []).map(function (n) { return String(n || ''); }).filter(Boolean),
+      missing: (b.missing || []).map(function (n) { return String(n || ''); }).filter(Boolean),     // 名單上還沒填的人
+      full: b.full === true,
+      drawn: b.drawn === true,
+      revealed: b.revealed === true,
+      pairs: (b.pairs || []).map(function (p) {
+        return { giver: String(p.giver || ''), receiver: String(p.receiver || ''), label: String(p.label || ''), puzzle: String(p.puzzle || ''),
+                 hints: (p.hints || []).map(function (h) { return String(h || ''); }).filter(Boolean) };
+      }),
+    };
+  }
+
+  // 比對暱稱：忽略空白和大小寫
+  function nickKey(n) { return String(n || '').replace(/\s+/g, '').toLowerCase(); }
+
+  function rosterOf(b) { return (b && b.event && b.event.roster) || []; }
+
+  function pastDeadline() {
+    const b = state.board;
+    return !!(b && b.event.deadlineMs && now() > b.event.deadlineMs);
+  }
+
+  // 被通緝的人：有名單、截止了、還沒抽籤，而且名單上還有人沒填
+  function wantedNames() {
+    const b = state.board;
+    if (!b || b.drawn || !rosterOf(b).length || !pastDeadline()) return [];
+    return b.missing;
+  }
+
+  function renderWanted() {
+    const w = wantedNames();
+    const box = $('#wanted');
+    if (!w.length) { box.hidden = true; state.wantedKey = ''; return; }
+    box.hidden = false;
+    const key = w.join('|');
+    if (state.wantedKey === key) return;
+    const first = state.wantedKey === undefined || state.wantedKey === '';
+    state.wantedKey = key;
+    const ul = $('#wantedNames');
+    ul.innerHTML = w.map(function (n, i) { return '<li style="--i:' + i + '">' + esc(n) + '</li>'; }).join('');
+    ul.classList.toggle('play', first && !REDUCE);
+  }
+
+  // 暱稱欄下面：名單上還沒填的人，點一下帶入
+  function renderPicks() {
+    const b = state.board;
+    const box = $('#nickPicks');
+    if (!b) return;
+    const roster = rosterOf(b);
+    $('#nick').placeholder = roster.length ? '點下面你的名字，或自己打名單上的名字' : '大家認得出來的名字，例如 小美';
+    const opts = roster.length && !b.drawn && !state.editing ? b.missing : [];
+    box.hidden = !opts.length;
+    const cur = nickKey($('#nick').value);
+    box.innerHTML = opts.length ? '<span>你是誰？</span>' + opts.map(function (n) {
+      return '<button type="button" data-pick="' + esc(n) + '" aria-pressed="' + (nickKey(n) === cur) + '">' + esc(n) + '</button>';
+    }).join('') : '';
+  }
+
+  function applyBoard(b) {
+    state.board = normBoard(b, null);
+    if (b.serverTime) state.skew = b.serverTime - Date.now();
+    const key = JSON.stringify(state.board.event);
+    if (key !== state.eventKey) {
+      state.eventKey = key;
+      renderEvent();
+    }
+    renderProgress();
+    renderView();
+    renderWanted();
+    renderPairs();
+    tickCountdown();
+    updateCta();
+    fetchAssignment(false);
+  }
+
+  /* ── 畫面 ─────────────────────────────────── */
+
+  function setText(sel, value) {
+    const el = $(sel);
+    el.textContent = value || '';
+    el.hidden = !value;
+  }
+
+  function dayText(ms, tz) {
+    const opts = { timeZone: tz || 'Asia/Taipei', month: 'numeric', day: 'numeric', weekday: 'short' };
+    let list;
+    try {
+      list = new Intl.DateTimeFormat('zh-TW', opts).formatToParts(new Date(ms));
+    } catch (e) {
+      delete opts.timeZone;
+      list = new Intl.DateTimeFormat('zh-TW', opts).formatToParts(new Date(ms));
+    }
+    const o = {};
+    list.forEach(function (p) { o[p.type] = p.value; });
+    return o.month + '/' + o.day + '（' + String(o.weekday || '').replace('週', '') + '）';
+  }
+
+  function renderEvent() {
+    const ev = state.board.event;
+    const title = ev.title || '交換禮物';
+    document.title = title;
+    if (state.titleShown !== title) { splitTitle($('#title'), title); state.titleShown = title; }
+    setText('#eyebrow', ev.eyebrow);
+    if (state.tagShown !== ev.tagline) {
+      setText('#tagline', ev.tagline);
+      if (ev.tagline) splitLines($('#tagline'), ev.tagline);
+      state.tagShown = ev.tagline;
+    }
+
+    const chips = [];
+    if (ev.dateMs) chips.push(['交換', dayText(ev.dateMs, ev.tz)]);
+    else if (ev.date) chips.push(['交換', ev.date]);
+    if (ev.place) chips.push(['', ev.place]);
+    if (ev.budgetLow && ev.budgetHigh) chips.push(['預算', 'NT$ ' + ev.budgetLow + '–' + ev.budgetHigh]);
+    $('#meta').innerHTML = chips.map(function (c) {
+      return '<span class="chip">' + (c[0] ? esc(c[0]) + ' ' : '') + '<b>' + esc(c[1]) + '</b></span>';
+    }).join('');
+
+    const rules = String(ev.rules || '').split(/\r?\n/).map(function (s) {
+      return s.replace(/^[\s•・\-–*]+/, '').trim();
+    }).filter(Boolean);
+    $('#rules').innerHTML = rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
+    $('#rules').hidden = !rules.length;
+  }
+
+  function renderProgress() {
+    const b = state.board;
+    const roster = rosterOf(b);
+    const total = roster.length || b.event.people || b.count || 1;
+    const done = Math.min(roster.length ? roster.length - b.missing.length : b.count, total);
+    const box = $('#gifts');
+    box.style.gridTemplateColumns = 'repeat(' + Math.min(total, 10) + ', minmax(0, 1fr))';
+    box.innerHTML = Array.from({ length: total }, function (_, i) {
+      return '<span class="gift' + (i < done ? ' filled' : '') + '" style="animation-delay:' + (i * 60) + 'ms"></span>';
+    }).join('');
+    box.setAttribute('aria-label', '共 ' + total + ' 份，已經收到 ' + done + ' 份');
+    $('#progressText').innerHTML = '已經收到 <b>' + done + '</b> / ' + total + ' 份' + (b.drawn ? ' · 抽籤完成' : '');
+
+    const mine = String(store.get('gift-nick', '') || '');
+    const waiting = roster.length && !b.drawn && !pastDeadline() ? b.missing : [];      // 還沒填的人先用虛線標著，截止後換成通緝海報
+    $('#names').innerHTML = (b.names || []).map(function (n) {
+      const isMe = mine && nickKey(n) === nickKey(mine);
+      return '<span class="' + (isMe ? 'me' : '') + '">' + esc(n) + (isMe ? '<em>你</em>' : '') + '</span>';
+    }).join('') + waiting.map(function (n) { return '<span class="wait" title="還沒填">' + esc(n) + '</span>'; }).join('');
+  }
+
+  function show(id) {
+    ['#fatal', '#viewSaved', '#viewDone', '#viewClosed', '#viewForm'].forEach(function (sel) {
+      $(sel).hidden = sel !== id;
+    });
+  }
+
+  function closedReason() {
+    const b = state.board;
+    if (!b) return '';
+    if (b.event.deadlineMs && now() > b.event.deadlineMs) {
+      const when = '填寫在 ' + dayText(b.event.deadlineMs, b.event.tz) + ' 截止了。';
+      if (b.drawn) return when + '已經抽籤完成，有密碼的人輸入密碼，就能看到自己要準備的題目。';
+      if (rosterOf(b).length && b.missing.length) return '';          // 名單上還有人沒填：被通緝的人還可以補填，表單繼續開著
+      if (b.count >= 2) return when + '正在抽籤，稍等一下…';
+      return when + '填寫的人不到 2 位，沒辦法抽籤，請直接跟主揪說。';
+    }
+    if (b.drawn) return '抽籤完成了！有密碼的人輸入密碼，就能看到自己要準備的題目。';
+    if (b.full) return '所有人的題目都收齊了，接下來就等抽籤。';
+    return '';
+  }
+
+  // 決定現在該顯示哪一個畫面
+  function renderView() {
+    if (state.pinDone) return;                              // 剛送出、正在截圖密碼的那一頁，不要被自動更新蓋掉
+    const reason = closedReason();
+    const drawn = !!(state.board && state.board.drawn);
+    if (state.code && !state.editing) {
+      $('#savedCode').textContent = state.code;
+      show('#viewSaved');
+      renderAssign();
+      $('#goEdit').hidden = (pastDeadline() && !drawn) || (!!reason && !drawn);       // 截止了、還沒抽：不能再改
+      const wait = state.board.missing;
+      const sw = $('#savedWait');
+      sw.hidden = !(rosterOf(state.board).length && !drawn && wait.length);
+      sw.innerHTML = sw.hidden ? '' : '還在等 <b>' + wait.map(esc).join('、') + '</b> 填完，全部到齊才會抽籤。';
+      return;
+    }
+    if (reason && !state.editing) {
+      $('#closedText').textContent = reason;
+      $('#closedTitle').textContent = drawn ? '抽籤完成' : state.board.full ? '已經收齊了' : '填寫已截止';
+      $('#closedSummary').textContent = drawn ? '我有密碼，看我抽到的題目' : '我有密碼，想看自己填了什麼';
+      show('#viewClosed');
+      return;
+    }
+    const locked = drawn && state.editing;                  // 抽完之後題目鎖住（已經有人在準備了），提示和暱稱還能補
+    $('#viewForm').classList.toggle('puzzle-locked', locked);
+    $('#puzzle').readOnly = locked;
+    $('#formTitle').textContent = state.editing ? (locked ? '補充我的提示' : '修改我的題目') : '我的注音題目';
+    $('#formSub').textContent = locked ? '抽籤完成了，題目已經鎖定，只能補充提示和暱稱'
+      : state.editing ? '改好按儲存，密碼不會變'
+      : wantedNames().length ? '被通緝的人請補填：大家都在等你，全部到齊才會抽籤' : '把想要的東西出成謎題';
+    $('#submitBtn').textContent = state.editing ? '儲存修改' : '送出';
+    $('#recallBox').hidden = state.editing;
+    renderPicks();
+    show('#viewForm');
+  }
+
+  /* ── 送出／修改 ───────────────────────────── */
+
+  function collect() {
+    return {
+      nick: $('#nick').value.trim(),
+      puzzle: tidyBopo($('#puzzle').value),
+      h1: $('#h1').value.trim(),
+      h2: $('#h2').value.trim(),
+      h3: $('#h3').value.trim(),
+      website: $('#website').value,
+    };
+  }
+
+  function localCheck(d) {
+    if (!d.nick) return { msg: '先填暱稱，大家才知道還有誰沒填。', el: $('#nick') };
+    const roster = rosterOf(state.board);
+    if (roster.length && !roster.some(function (n) { return nickKey(n) === nickKey(d.nick); })) {
+      return { msg: '暱稱要用名單上的名字：' + roster.join('、') + '。', el: $('#nick') };
+    }
+    if (!d.puzzle) return { msg: '先拼出注音題目。「保溫瓶」就點 ㄅ、ㄨ、ㄆ。', el: $('#puzzle') };
+    if (!d.h1) return { msg: '提示一還沒寫。', el: $('#h1') };
+    if (!d.h2) return { msg: '提示二還沒寫。只給一個提示，別人很難解出來。', el: $('#h2') };
+    if (d.h1 === d.h2 || (d.h3 && (d.h3 === d.h1 || d.h3 === d.h2))) {
+      return { msg: '提示不要重複，每一個都要給到不一樣的線索。', el: $('#h2') };
+    }
+    return null;
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    if (state.busy) return;
+    hideMsg();
+    const d = collect();
+    const bad = localCheck(d);
+    if (bad) {
+      showMsg(bad.msg);
+      if (bad.el) bad.el.focus();
+      return;
+    }
+    setBusy(true);
+    const editing = state.editing;
+    const payload = editing ? Object.assign({ code: state.code }, d) : d;
+    (editing ? api.update(payload) : api.submit(payload))
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '送出失敗，請再試一次。');
+        if (res.board) applyBoardQuiet(res.board);
+        if (editing) {
+          state.editing = false;
+          renderView();
+          toast('改好了，密碼沒有變');
+        } else {
+          state.code = res.code;
+          store.set('gift-code', state.code);
+          store.set('gift-nick', d.nick);
+          scramble($('#doneCode'), state.code);
+          const drawnNow = !!(state.board && state.board.drawn);
+          $('#doneTitle').textContent = drawnNow ? '收齊了！抽籤完成' : '收到了！';
+          $('#doneAssign').hidden = !drawnNow;
+          $('#doneEdit').hidden = pastDeadline() && !drawnNow;                 // 截止後、還沒抽籤：不能再改
+          state.pinDone = true;
+          show('#viewDone');
+          renderProgress();
+          if (drawnNow) fetchAssignment(true);
+        }
+      })
+      .catch(function (err) {
+        showMsg(err instanceof UserError ? err.message : '送出失敗（' + errText(err) + '）。檢查一下網路，再按一次。');
+      })
+      .then(function () { setBusy(false); });
+  }
+
+  // 更新資料但不切換畫面（送出流程自己決定要顯示什麼）
+  function applyBoardQuiet(b) {
+    const keep = state.editing;
+    state.editing = keep;
+    state.board = normBoard(b, state.board.event);
+    renderProgress();
+    renderWanted();
+    renderPicks();
+    renderPairs();
+    tickCountdown();
+    updateCta();
+  }
+
+  function recall(input, forceEdit) {
+    const code = tidyCode(input.value);
+    if (!code) {
+      toast('請先輸入密碼');
+      input.focus();
+      return;
+    }
+    toast('查詢中…');
+    api.load({ code: code })
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '找不到這組密碼。');
+        state.code = code;
+        store.set('gift-code', code);
+        store.set('gift-nick', res.wishes.nick || '');
+        $('#nick').value = res.wishes.nick || '';
+        $('#puzzle').value = res.wishes.puzzle || '';
+        $('#h1').value = res.wishes.h1 || '';
+        $('#h2').value = res.wishes.h2 || '';
+        $('#h3').value = res.wishes.h3 || '';
+        if (res.board) applyBoardQuiet(res.board);
+        const drawn = !!(res.board && res.board.drawn);
+        state.pinDone = false;
+        state.editing = !drawn || !!forceEdit;
+        hideMsg();
+        renderView();
+        if (drawn && !forceEdit) { fetchAssignment(true); toast('找到了，這是你抽到的題目'); }
+        else toast(drawn ? '抽籤完成了，題目已鎖定，只能補充提示和暱稱' : '叫出來了，改完記得按儲存');
+      })
+      .catch(function (err) {
+        toast(err instanceof UserError ? err.message : '查詢失敗（' + errText(err) + '）');
+      });
+  }
+
+  function copy(text) {
+    const done = function () { toast('密碼複製好了：' + text); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('複製失敗，請手動抄下來：' + text); }
+      document.body.removeChild(el);
+    }
+  }
+
+  function setBusy(on) {
+    state.busy = on;
+    const btn = $('#submitBtn');
+    btn.disabled = on;
+    btn.textContent = on ? '送出中…' : (state.editing ? '儲存修改' : '送出');
+  }
+
+  function showMsg(msg) {
+    const el = $('#formMsg');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  function hideMsg() { $('#formMsg').hidden = true; }
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.remove('off');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.add('off'); }, 3400);
+  }
+
+  function errText(err) {
+    return (err && err.message) || String(err || '未知錯誤');
+  }
+
+  function showFatal(msg) {
+    $('#fatalText').textContent = msg;
+    show('#fatal');
+  }
+
+  function readBoot() {
+    const el = document.getElementById('boot');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { return null; } // 不是從 Apps Script 開啟時這裡不是 JSON
+  }
+
+  /* ── 啟動 ─────────────────────────────────── */
+
+  /* ── 動態演出（參考 Motion Library）──────────────────────
+     #227 閃爍星空｜#174 飄落花瓣（改成雪）｜#076 逐字升起｜#126 逐行淡入｜#077 亂碼揭示
+     其餘（#222 顆粒漸層、#226 旋轉光芒、#109 光澤掃過、#231 立體按壓、#104 依序浮現）都在 CSS。
+     偏好「減少動態」的人：星空與雪只畫一格靜止畫面，標題和密碼直接顯示。 */
+  const REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // 標題：每個字放進裁切遮罩，由下往上升起
+  function splitTitle(el, text) {
+    el.setAttribute('aria-label', text);
+    el.innerHTML = Array.from(text).map(function (ch, i) {
+      return ch.trim()
+        ? '<span class="ch" aria-hidden="true"><i style="--i:' + i + '">' + esc(ch) + '</i></span>'
+        : '<span class="sp" aria-hidden="true"></span>';
+    }).join('');
+  }
+
+  // 介紹文：一句一行，依序從模糊變清楚
+  function splitLines(el, text) {
+    const lines = String(text || '').match(/[^。！？!?]+[。！？!?]?/g) || [];
+    el.innerHTML = lines.map(function (l, i) {
+      return '<span class="tl" style="--i:' + i + '">' + esc(l.trim()) + '</span>';
+    }).join('');
+  }
+
+  // 密碼：一串亂碼由左到右解出正確的字
+  let scrambleTimer = 0;
+  function scramble(el, text, poolText) {
+    clearInterval(scrambleTimer);
+    el.setAttribute('aria-label', text);
+    if (REDUCE) { el.textContent = text; return; }
+    const pool = Array.from(poolText || 'ACDEFHJKMNPQRTUWXY34679');
+    const n = text.length;
+    const start = performance.now();
+    const total = 1300;
+    const paint = function () {
+      const t = Math.min(1, (performance.now() - start) / total);
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const locked = t >= 0.25 + 0.75 * (i / n) || t >= 1;
+        html += locked ? esc(text[i]) : '<span class="sc">' + pool[Math.floor(Math.random() * pool.length)] + '</span>';
+      }
+      el.innerHTML = html;
+      if (t >= 1) { clearInterval(scrambleTimer); el.textContent = text; }
+    };
+    paint();
+    scrambleTimer = setInterval(paint, 45);
+  }
+
+  // 兩片畫布共用一個 rAF：只有主視覺在畫面上、頁面在前景時才畫
+  const fx = { items: [], on: false, running: false, last: 0 };
+  function fxFrame(t) {
+    if (!fx.on) { fx.running = false; return; }
+    const dt = Math.min(48, t - (fx.last || t));
+    fx.last = t;
+    fx.items.forEach(function (f) { f.draw(t, dt); });
+    requestAnimationFrame(fxFrame);
+  }
+  function fxWake() {
+    fx.on = fx.visible !== false && !document.hidden && !REDUCE;
+    if (fx.on && !fx.running) { fx.running = true; fx.last = 0; requestAnimationFrame(fxFrame); }
+  }
+
+  function makeStars(canvas, hero) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    let W = 0, H = 0, list = [], shoot = null, nextShoot = 2600, tx = 0, ty = 0, px = 0, py = 0;
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = W < 640 ? 120 : 220;
+      list = Array.from({ length: n }, function () {
+        return { x: Math.random() * W, y: Math.random() * H * 0.6, r: 0.35 + Math.random() * Math.random() * 1.5, d: Math.random(), f: 0.5 + Math.random() * 1.6, p: Math.random() * 6.283 };
+      });
+    }
+    hero.addEventListener('pointermove', function (e) {
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;
+      ty = (e.clientY - r.top) / r.height - 0.5;
+    }, { passive: true });
+    function draw(t, dt) {
+      ctx.clearRect(0, 0, W, H);
+      px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.6;
+      for (let i = 0; i < list.length; i++) {
+        const s = list[i];
+        const b = 0.5 + 0.5 * Math.sin(t / 1000 * s.f + s.p);
+        const x = s.x - px * s.d * 14, y = s.y - py * s.d * 8;
+        ctx.globalAlpha = 0.25 + 0.75 * b;
+        ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill();
+        if (s.r > 1.15 && b > 0.86) {           // 最亮的幾顆閃出十字星芒
+          const L = s.r * 4.5;
+          ctx.globalAlpha = (b - 0.86) * 6;
+          ctx.beginPath(); ctx.moveTo(x - L, y); ctx.lineTo(x + L, y); ctx.moveTo(x, y - L); ctx.lineTo(x, y + L); ctx.stroke();
+        }
+      }
+      nextShoot -= dt;
+      if (!shoot && nextShoot <= 0) {           // 偶爾一道流星，右上往左下
+        const k = Math.max(W, 500) / 800;
+        shoot = { x: W * (0.5 + Math.random() * 0.45), y: H * (0.04 + Math.random() * 0.14), vx: -(520 + Math.random() * 160) * k, vy: (220 + Math.random() * 80) * k, life: 0 };
+        nextShoot = 4200 + Math.random() * 3600;
+      }
+      if (shoot) {
+        shoot.life += dt;
+        shoot.x += shoot.vx * dt / 1000; shoot.y += shoot.vy * dt / 1000;
+        const a = 1 - shoot.life / 950;
+        if (a <= 0) shoot = null;
+        else {
+          const len = 110, m = Math.hypot(shoot.vx, shoot.vy);
+          const x2 = shoot.x - shoot.vx / m * len, y2 = shoot.y - shoot.vy / m * len;
+          const g = ctx.createLinearGradient(shoot.x, shoot.y, x2, y2);
+          g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.6;
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    size();
+    return { size: size, draw: draw };
+  }
+
+  function makeSnow(canvas, hero) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    let W = 0, H = 0, flakes = [], ptr = { x: -999, y: -999, vx: 0, vy: 0, on: false };
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const sg = sprite.getContext('2d').createRadialGradient(16, 16, 0, 16, 16, 16);
+    sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(0.4, 'rgba(255,255,255,.8)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    sprite.getContext('2d').fillStyle = sg; sprite.getContext('2d').fillRect(0, 0, 32, 32);
+
+    function make(spread) {
+      const crystal = Math.random() < 0.16;
+      const r = crystal ? 3.2 + Math.random() * 2.6 : 1.1 + Math.random() * 2.6;
+      return { x: Math.random() * W, y: spread ? Math.random() * H : -12, r: r, crystal: crystal,
+        vy: 0.35 + r * 0.17 + Math.random() * 0.3, amp: 0.2 + Math.random() * 0.5, ph: Math.random() * 6.283, sw: 0.0006 + Math.random() * 0.0012,
+        rot: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.02, fp: Math.random() * 6.283, fv: 0.0008 + Math.random() * 0.0016, pushX: 0, pushY: 0 };
+    }
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      flakes = Array.from({ length: W < 640 ? 58 : 96 }, function () { return make(true); });
+    }
+    hero.addEventListener('pointermove', function (e) {
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (ptr.on) { ptr.vx = Math.max(-40, Math.min(40, x - ptr.x)); ptr.vy = Math.max(-40, Math.min(40, y - ptr.y)); }
+      ptr.x = x; ptr.y = y; ptr.on = true;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { ptr.on = false; ptr.vx = ptr.vy = 0; });
+
+    function crystal(f) {
+      const R = f.r * 3.4;
+      ctx.save();
+      ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.scale(Math.cos(f.fp), 1);   // 縮放模擬翻面
+      ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let a = 0; a < 6; a++) {
+        ctx.save(); ctx.rotate(a * Math.PI / 3);
+        ctx.moveTo(0, 0); ctx.lineTo(0, -R);
+        ctx.moveTo(0, -R * 0.55); ctx.lineTo(-R * 0.28, -R * 0.8); ctx.moveTo(0, -R * 0.55); ctx.lineTo(R * 0.28, -R * 0.8);
+        ctx.restore();
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    function draw(t, dt) {
+      ctx.clearRect(0, 0, W, H);
+      const k = dt / 16;
+      const blow = ptr.on && (Math.abs(ptr.vx) + Math.abs(ptr.vy) > 1.5);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (blow) {                              // 游標經過：依移動方向與速度把附近的雪吹開
+          const dx = f.x - ptr.x, dy = f.y - ptr.y, d = Math.hypot(dx, dy);
+          if (d < 110) { const s = (1 - d / 110) * 0.35; f.pushX += ptr.vx * s; f.pushY += ptr.vy * s; }
+        }
+        f.ph += dt * f.sw * 6.283; f.fp += dt * f.fv; f.rot += f.vr * k;
+        f.x += (Math.sin(f.ph) * f.amp + f.pushX) * k;
+        f.y += (f.vy + f.pushY) * k;
+        const decay = Math.pow(0.93, k); f.pushX *= decay; f.pushY *= decay;
+        if (f.y > H + 12 || f.x < -30 || f.x > W + 30) { Object.assign(f, make(false)); }
+        if (f.crystal) { ctx.globalAlpha = 0.9; crystal(f); }
+        else { ctx.globalAlpha = Math.min(1, 0.5 + f.r / 6); ctx.drawImage(sprite, f.x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4); }
+      }
+      ptr.vx = ptr.vy = 0;
+      ctx.globalAlpha = 1;
+    }
+    size();
+    return { size: size, draw: draw };
+  }
+
+  function initFx() {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const parts = [makeStars($('#stars'), hero), makeSnow($('#snow'), hero)].filter(Boolean);
+    fx.items = parts;
+    const redraw = function () { parts.forEach(function (p) { p.size(); if (REDUCE) p.draw(2000, 16); }); };
+    if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(hero);
+    else window.addEventListener('resize', redraw);
+    if (REDUCE) { redraw(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (list) { fx.visible = list[0].isIntersecting; fxWake(); }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', fxWake);
+    fxWake();
+  }
+
+  /* ══ 時間小工具 ═════════════════════════════════════════ */
+
+  function zonedParts(ms, tz) {
+    const opts = { timeZone: tz || 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+    let list;
+    try { list = new Intl.DateTimeFormat('en-CA', opts).formatToParts(new Date(ms)); }
+    catch (e) { delete opts.timeZone; list = new Intl.DateTimeFormat('en-CA', opts).formatToParts(new Date(ms)); }
+    const o = {};
+    list.forEach(function (p) { o[p.type] = p.value; });
+    return { key: o.year + '/' + o.month + '/' + o.day, hour: parseInt(o.hour, 10) % 24, min: o.minute };
+  }
+  const pad2 = function (n) { return String(n).padStart(2, '0'); };
+  function timeText(ms, tz) { const p = zonedParts(ms, tz); return pad2(p.hour) + ':' + p.min; }
+
+  /* ══ 倒數（#062 翻牌）：數字像車站時刻表一樣翻到定位 ════════ */
+
+  const cd = { shown: false };
+
+  // long＝0：只翻一下（數字變了）；long＞0：先快速翻過一堆隨機數字，約 long 毫秒後停在正確的數字上
+  function flapTo(el, text, long) {
+    el.dataset.v = text;
+    if (REDUCE) { el.textContent = text; return; }
+    if (!long) {
+      if (el.textContent === text) return;
+      el.animate([{ transform: 'rotateX(0deg)', opacity: 1 }, { transform: 'rotateX(-90deg)', opacity: 0.25, offset: 0.5 }, { transform: 'rotateX(0deg)', opacity: 1 }],
+        { duration: 280, easing: 'ease-in-out' });
+      setTimeout(function () { el.textContent = el.dataset.v; }, 140);
+      return;
+    }
+    const start = performance.now();
+    el._spin = start;
+    const iv = setInterval(function () {
+      if (el._spin !== start || performance.now() - start >= long) {
+        clearInterval(iv);
+        if (el._spin === start) el.textContent = el.dataset.v;     // 停在「現在」的值，不是開始翻的那一刻
+        return;
+      }
+      el.textContent = pad2(Math.floor(Math.random() * 100));
+    }, 55);
+  }
+
+  function deadlineStatus(b) {
+    if (rosterOf(b).length) {
+      if (b.missing.length) return '填寫截止了，還在等 ' + b.missing.join('、') + ' 補填';
+      return b.count >= 2 ? '題目收齊了，正在抽籤' : '填寫截止了，但填寫的人不到 2 位';
+    }
+    return b.full ? '題目收齊了' : b.count >= 2 ? '題目收件已截止，正在抽籤' : '題目收件已截止，填寫的人不到 2 位';
+  }
+
+  function tickCountdown() {
+    const b = state.board;
+    const box = $('#countdown');
+    if (!b || !b.event.deadlineMs) { box.hidden = true; return; }
+    box.hidden = false;
+    const cells = $('#cdCells'), label = $('#cdLabel'), status = $('#cdStatus');
+    const t = b.event.deadlineMs - now();
+    let text = '';
+    if (b.drawn) text = '題目收齊了，抽籤完成';
+    else if (t <= 0) text = deadlineStatus(b);
+    if (text) {
+      cells.hidden = true; label.hidden = true; status.hidden = false; status.textContent = text;
+      box.classList.remove('urgent');
+      return;
+    }
+    cells.hidden = false; label.hidden = false; status.hidden = true;
+    let s = Math.floor(t / 1000);
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60); s -= m * 60;
+    const vals = { cdD: pad2(d), cdH: pad2(h), cdM: pad2(m), cdS: pad2(s) };
+    const urgent = t < 86400000;
+    box.classList.toggle('urgent', urgent);
+    label.textContent = urgent ? '快截止了！距離題目截止' : '距離題目截止';
+    cells.setAttribute('aria-label', '距離題目截止還有 ' + d + ' 天 ' + h + ' 小時 ' + m + ' 分');
+    ['cdD', 'cdH', 'cdM', 'cdS'].forEach(function (id, i) {
+      const el = document.getElementById(id);
+      if (!cd.shown) flapTo(el, vals[id], 900 + i * 220);          // 第一次出現：由左到右依序停定
+      else if (el.dataset.v !== vals[id]) flapTo(el, vals[id], 0);
+    });
+    cd.shown = true;
+  }
+
+  /* ══ 分頁切換（#242 分段控制器 + #207 依方向滑動） ═════════ */
+
+  const PAGES = ['puzzle', 'schedule'];
+
+  function placeThumb(seg, instant) {
+    const sel = seg.querySelector('[aria-selected="true"]');
+    const th = seg.querySelector('.seg-thumb');
+    if (!sel || !th || !sel.offsetWidth) return;
+    if (instant) th.style.transition = 'none';
+    seg.style.setProperty('--x', (sel.offsetLeft - 4) + 'px');
+    seg.style.setProperty('--w', sel.offsetWidth + 'px');
+    if (instant) { void th.offsetWidth; th.style.transition = ''; }
+  }
+
+  function showPage(name, opts) {
+    opts = opts || {};
+    if (PAGES.indexOf(name) < 0) name = 'puzzle';
+    const from = state.page;
+    if (from === name) return;
+    const dir = PAGES.indexOf(name) > PAGES.indexOf(from || 'puzzle') ? 1 : -1;
+    const els = { puzzle: $('#pagePuzzle'), schedule: $('#pageSchedule') };
+    state.page = name;
+    $$('#pageSeg [data-page]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.page === name)); });
+    placeThumb($('#pageSeg'), !from || opts.instant);
+    updateCta();
+    try { history.replaceState(null, '', name === 'schedule' ? '#schedule' : location.pathname + location.search); } catch (e) { /* 嵌在 iframe 裡可能不允許，不影響使用 */ }
+    if (from) document.body.classList.add('intro-done');   // 手動切換過就不再等進場動畫
+
+    const next = els[name], prev = from ? els[from] : null;
+    if (!from) PAGES.forEach(function (p) { if (p !== name) els[p].hidden = true; });   // 一開始就在行程頁：把另一頁收起來
+    const enter = function () {
+      next.hidden = false;
+      if (!opts.instant && !REDUCE) {
+        const c = dir > 0 ? 'enter-r' : 'enter-l';
+        next.classList.add(c);
+        setTimeout(function () { next.classList.remove(c); }, 450);
+      }
+      if (name === 'schedule') onScheduleShown();
+    };
+    if (prev && prev !== next) {
+      if (opts.instant || REDUCE) { prev.hidden = true; enter(); }
+      else {
+        const c = dir > 0 ? 'leave-l' : 'leave-r';
+        prev.classList.add(c);
+        setTimeout(function () { prev.hidden = true; prev.classList.remove(c); enter(); }, 180);
+      }
+    } else enter();
+
+    if (from) {                                              // 切到新頁就從切換列開始看
+      const tabs = $('#tabs');
+      if (window.scrollY > tabs.offsetTop) window.scrollTo({ top: tabs.offsetTop, behavior: 'auto' });
+    }
+  }
+
+  // 主視覺的大按鈕：跟著目前的頁面和狀態換字、換去處
+  function updateCta() {
+    const b = state.board;
+    const btn = $('#ctaStart');
+    if (state.page === 'schedule') { btn.textContent = '我要排行程'; return; }
+    if (b && b.drawn) btn.textContent = state.code ? '看我抽到的題目' : '查我抽到的題目';
+    else if (wantedNames().length) btn.textContent = '看通緝名單';
+    else if (b && closedReason()) btn.textContent = '看大家的進度';
+    else btn.textContent = '開始出題';
+  }
+
+  /* ══ 抽籤：我抽到的題目、配對清單 ═══════════════════════ */
+
+  function fetchAssignment(force) {
+    const b = state.board;
+    if (!b || !b.drawn || !state.code) { state.assign = null; renderAssign(); return; }
+    const a = state.assign;
+    if (!force && a && a.code === state.code && Date.now() - a.at < 30000) { renderAssign(); return; }
+    renderAssign();
+    api.assignment({ code: state.code })
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '查詢失敗');
+        const first = !state.assign || state.assign.code !== state.code;
+        state.assign = { code: state.code, data: res.assignment, at: Date.now(), animate: first };
+        if (res.board) applyBoardQuiet(res.board);
+        renderAssign();
+      })
+      .catch(function (err) {
+        if (err instanceof UserError && /找不到這組密碼/.test(err.message)) {
+          state.assign = { code: state.code, data: null, at: Date.now(), bad: true };
+          renderAssign();
+        }
+      });
+  }
+
+  function renderAssign() {
+    const box = $('#assignBox');
+    const b = state.board;
+    const drawn = !!(b && b.drawn);
+    $('#savedTitle').textContent = drawn ? '抽籤完成！' : '你已經填好了';
+    $('#goEdit').textContent = drawn ? '補充提示' : '修改我的題目';
+    if (!drawn || !state.code) { box.hidden = true; return; }
+    box.hidden = false;
+    const a = state.assign && state.assign.code === state.code ? state.assign : null;
+    if (!a) { box.innerHTML = '<p class="assign-note">正在查你抽到的題目…</p>'; return; }
+    if (a.bad) { box.innerHTML = '<p class="assign-note">這組密碼找不到對應的題目。按下面「我要填自己的一份」換一組，或找主揪。</p>'; return; }
+    if (!a.data) { box.innerHTML = '<p class="assign-note">這次的抽籤名單裡沒有你，請找主揪。</p>'; return; }
+    const d = a.data, ev = b.event;
+    const hints = [d.h1, d.h2, d.h3].filter(Boolean).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('');
+    const budget = ev.budgetLow && ev.budgetHigh ? 'NT$ ' + ev.budgetLow + '–' + ev.budgetHigh : '';
+    box.innerHTML =
+      '<p class="assign-label">你抽到第 <b>' + esc(d.label) + '</b> 號題目</p>'
+      + '<p class="assign-puzzle" id="asPuzzle">' + esc(d.puzzle) + '</p>'
+      + '<ol class="assign-hints">' + hints + '</ol>'
+      + (d.recipient
+        ? '<p class="assign-reveal">公布了！這題是 ' + esc(d.recipient) + ' 出的</p>'
+        : '<p class="assign-note">' + (budget ? '預算 ' + budget + '。' : '') + '<b>解出什麼就買什麼</b>。出題的人是誰，要等公布配對'
+          + (revealText(ev) ? '（' + esc(revealText(ev)) + '）' : '') + '才知道。先別告訴別人你抽到什麼。</p>');
+    if (a.animate) { a.animate = false; scramble($('#asPuzzle'), d.puzzle, BOPOMOFO); }
+  }
+
+  function revealText(ev) {
+    if (ev.revealMs === null || ev.revealMs === undefined) return '';
+    if (ev.revealMs === 0) return '現在';
+    return dayText(ev.revealMs, ev.tz) + ' ' + timeText(ev.revealMs, ev.tz);
+  }
+
+  function renderPairs() {
+    const b = state.board;
+    if (!b) return;
+    const box = $('#pairsBody');
+    const ev = b.event;
+    const when = revealText(ev);
+    $('#pairsSub').textContent = b.revealed ? '誰送給誰 · 共 ' + b.pairs.length + ' 對' : '';
+    if (b.revealed) {
+      const play = !state.pairsPlayed && !REDUCE;
+      state.pairsPlayed = true;
+      box.innerHTML = '<ul class="pair-list' + (play ? ' play' : '') + '">' + b.pairs.map(function (p, i) {
+        return '<li class="pair tk tk-' + ['cream', 'red', 'green'][i % 3] + '" style="--i:' + i + '"><div class="tk-card">'
+          + '<div class="tk-main">'
+          + '<span class="tk-flag"><small>題</small><b>' + esc(p.label) + '</b></span>'
+          + '<p class="tk-kicker">送禮憑證</p>'
+          + '<p class="pair-title"><span class="g">' + esc(p.giver) + '</span><span class="arrow">送給</span><span class="r">' + esc(p.receiver) + '</span></p>'
+          + '<p class="pz">' + GIFT_SVG + '<span>' + esc(p.puzzle) + '</span></p>'
+          + (p.hints.length ? '<ol class="pz-hints">' + p.hints.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>' : '')
+          + TICKET_DECO
+          + '</div>'
+          + '<div class="tk-stub" aria-hidden="true"><span class="tk-bar"></span><span class="tk-admit">憑券送禮</span></div>'
+          + '</div></li>';
+      }).join('') + '</ul>';
+      return;
+    }
+    const gift = '<span class="lock-gift" aria-hidden="true"></span>';
+    if (!b.drawn) {
+      const closed = ev.deadlineMs && now() > ev.deadlineMs;
+      const dl = ev.deadlineMs ? dayText(ev.deadlineMs, ev.tz) + ' ' + timeText(ev.deadlineMs, ev.tz) : '';
+      const roster = rosterOf(b);
+      let head;
+      if (roster.length) {
+        head = b.missing.length && closed
+          ? '填寫已經截止，還在等 <b>' + b.missing.map(esc).join('、') + '</b> 補填。他們填完才會抽籤，才有配對清單。'
+          : '還沒抽籤。名單上的 <b>' + roster.length + '</b> 個人全部填完才會抽（現在 ' + (roster.length - b.missing.length) + ' / ' + roster.length + '）'
+            + (dl && !closed ? '，填寫截止是 <b>' + esc(dl) + '</b>。' : '。');
+        if (!b.missing.length && closed) head = b.count >= 2 ? '大家都填好了，正在抽籤，稍等一下…' : '填寫已經截止，但填寫的人不到 2 位，沒辦法抽籤，請找主揪。';
+      } else {
+        head = closed
+          ? (b.count >= 2 ? '填寫已經截止，正在用填好的 <b>' + b.count + '</b> 位抽籤，稍等一下…' : '填寫已經截止，但填寫的人不到 2 位，沒辦法抽籤，請找主揪。')
+          : '還沒抽籤。收滿 <b>' + (ev.people || '？') + '</b> 份題目就會自動抽（現在 ' + b.count + ' / ' + (ev.people || '？') + '）'
+            + (dl ? '；沒收滿的話，<b>' + esc(dl) + '</b> 截止後會用已經填好的人抽。' : '。');
+      }
+      box.innerHTML = '<div class="pairs-lock">' + gift + '<p>' + head
+        + (when ? '<br>抽完之後，完整配對清單會在 <b>' + esc(when) + '</b> 公布。' : '<br>完整配對清單由主揪另外公布。') + '</p></div>';
+    } else {
+      box.innerHTML = '<div class="pairs-lock">' + gift + '<p>抽籤完成！每個人用自己的密碼，就能在上面看到<b>自己要準備的題目</b>。<br>'
+        + (when ? '完整配對清單會在 <b>' + esc(when) + '</b> 公布，在那之前先別告訴別人你抽到什麼。' : '完整配對清單由主揪另外公布。') + '</p></div>';
+    }
+  }
+
+  /* ══ 行程 ═══════════════════════════════════════════════ */
+
+  function todayKeys() { const p = zonedParts(now(), state.board && state.board.event.tz); return { key: p.key, hour: p.hour }; }
+
+  function defaultDay() {
+    const s = state.sched;
+    if (!s) return 0;
+    const t = todayKeys().key;
+    const i = s.days.findIndex(function (d) { return d.key === t; });
+    return i >= 0 ? i : 0;
+  }
+
+  // 只認 Google 地圖的網址（跟後端同一套規則）。回傳 { ok, url }；空白也算 ok（＝沒有連結）
+  function parseMap(v) {
+    let s = String(v == null ? '' : v).trim();
+    if (!s) return { ok: true, url: '' };
+    if (/\s/.test(s)) return { ok: false, url: '' };
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    const m = s.match(/^https?:\/\/([a-z0-9.-]+)(?::443)?([\/?#].*)?$/i);
+    if (!m) return { ok: false, url: '' };
+    const host = m[1].toLowerCase(), rest = m[2] || '';
+    const maps = /^\/maps(\/|\?|#|$)/i.test(rest);
+    const ok = (/^(www\.)?google\.com(\.tw)?$/.test(host) && maps) || /^maps\.google\.com(\.tw)?$/.test(host)
+      || host === 'maps.app.goo.gl' || (host === 'goo.gl' && maps);
+    return ok ? { ok: true, url: 'https://' + host + rest } : { ok: false, url: '' };
+  }
+
+  const GIFT_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6.5" width="12" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 9h12M8 6.5V14M8 6.5C6 6.5 4.6 5.4 5.1 4.2 5.7 2.9 8 4.3 8 6.5c0-2.2 2.3-3.6 2.9-2.3.5 1.2-.9 2.3-2.9 2.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  // 票券上淡淡的裝飾：冬青葉和莓果、雪花、拐杖糖
+  const TICKET_DECO = '<svg class="tk-deco" viewBox="0 0 140 100" aria-hidden="true">'
+    + '<g class="d-leaf"><path d="M20 78C8 66 10 48 26 40c4 14 2 28-6 38Z"/><path d="M26 82c2-16 14-30 32-32-2 16-12 30-32 32Z"/></g>'
+    + '<g class="d-berry"><circle cx="40" cy="88" r="5"/><circle cx="50" cy="82" r="5"/><circle cx="31" cy="92" r="4"/></g>'
+    + '<g class="d-snow" stroke-linecap="round"><path d="M112 14v34M95 31h34M100 19l24 24M124 19l-24 24"/></g>'
+    + '<path class="d-cane" d="M86 92V64a10 10 0 0 1 20 0" stroke-width="7" stroke-linecap="round"/>'
+    + '</svg>';
+  const MAP_ERROR = '地圖連結只接受 Google 地圖的網址（maps.app.goo.gl、google.com/maps 開頭的那種），請從 Google 地圖按「分享」複製。';
+  const PIN_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="6" r="1.6" fill="currentColor"/></svg>';
+
+  function applySchedule(s) {
+    if (!s || !s.days) return;
+    state.sched = { days: s.days, items: (s.items || []).map(function (it) {
+      const hour = Number(it.hour);
+      const end = Number(it.end) > hour ? Number(it.end) : hour + 1;
+      const map = parseMap(it.map);
+      return { id: String(it.id || ''), day: String(it.day || ''), hour: hour, end: end, nick: String(it.nick || ''), text: String(it.text || ''), fixed: it.fixed === true, map: map.ok ? map.url : '' };
+    }) };
+    state.schedAt = Date.now();
+    setSchedSync('已同步 ' + clock(Date.now()));
+    if (!state.dayChosen) state.day = defaultDay();
+    if (state.day >= s.days.length) state.day = 0;
+    const mine = state.sched.items.filter(function (it) { return !it.fixed; }).length;
+    const cnt = $('#schedCount');
+    cnt.textContent = mine;
+    cnt.hidden = !mine;
+    placeThumb($('#pageSeg'), true);
+    if (state.page === 'schedule' && !state.dlgOpen) renderSchedule(!state.schedRendered);
+    else state.schedDirty = true;
+  }
+
+  function onScheduleShown() {
+    if (!state.sched) { setSchedSync('載入中…'); refreshSchedule(); return; }
+    renderSchedule(true);
+    if (Date.now() - state.schedAt > 20000) refreshSchedule();
+    if (!state.scrolledToNow) {                              // 行程進行中打開，直接帶你看「現在」這一格
+      state.scrolledToNow = true;
+      setTimeout(function () {
+        const el = $('.entry.is-now') || $('.slot-add.is-now');
+        if (el) el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+      }, 700);
+    }
+  }
+
+  function refreshSchedule() {
+    setSchedSync('同步中…');
+    return api.schedule()
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '讀取失敗');
+        if (res.serverTime) state.skew = res.serverTime - Date.now();
+        applySchedule(res.schedule);
+        setSchedSync('已同步 ' + clock(Date.now()));
+      })
+      .catch(function () { setSchedSync('連線不穩，稍後會自動再試', true); });
+  }
+
+  function clock(ms) {
+    const d = new Date(ms);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function setSchedSync(text, warn) {
+    const el = $('#schedSync');
+    el.textContent = text;
+    el.classList.toggle('warn', !!warn);
+  }
+
+  const STAGE_BARS = ['#e5546b', '#d8a65a', '#2f9e74', '#8f7be0'];
+
+  function hhmm(h) { return pad2(h) + ':00'; }
+
+  // '2027/01/01' → 從 1970 起的第幾天（只用來算相差幾天）
+  function dayNumber(key) { const p = key.split('/'); return Math.round(Date.UTC(+p[0], p[1] - 1, +p[2]) / 86400000); }
+
+  // 還沒出發 / 旅程中第幾天 / 結束了
+  function tripStatus() {
+    const days = state.sched.days, t = todayKeys();
+    if (t.key < days[0].key) return { phase: 'before', left: dayNumber(days[0].key) - dayNumber(t.key) };
+    const i = days.findIndex(function (d) { return d.key === t.key; });
+    if (i >= 0) return { phase: 'during', day: i };
+    return { phase: 'after' };
+  }
+
+  function dayLabel(d) { return dayText(d.dateMs, state.board && state.board.event.tz); }
+
+  function placeParts() {
+    const ev = (state.board && state.board.event) || {};
+    const parts = String(ev.place || '').split(/[·・]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return { name: parts[0] || '行程', kind: parts.slice(1).join('・'), full: parts.join('・') };
+  }
+
+  // 站名牌：地名、倒數或第幾天、前後一天
+  function renderSign() {
+    const days = state.sched.days, st = tripStatus(), place = placeParts(), d = days[state.day];
+    $('#signPill').textContent = st.phase === 'before' ? '倒數 ' + st.left + ' 天' : st.phase === 'during' ? 'DAY ' + (st.day + 1) : '旅程結束';
+    $('#signTop').textContent = st.phase === 'before' ? '下一站' : st.phase === 'during' ? '現在停靠' : '終點站';
+    $('#signTitle').textContent = place.name;
+    $('#signSub').textContent = (place.kind ? place.kind + '・' : '') + days.length + ' 天';
+    const prev = $('#signPrev'), next = $('#signNext');
+    prev.disabled = state.day <= 0;
+    next.disabled = state.day >= days.length - 1;
+    prev.textContent = '◀ ' + (state.day > 0 ? dayLabel(days[state.day - 1]) : '出發');
+    next.textContent = (state.day < days.length - 1 ? dayLabel(days[state.day + 1]) : '回家') + ' ▶';
+    $('#signMid').textContent = 'DAY ' + (state.day + 1) + '・' + dayLabel(d);
+  }
+
+  // 依日期、開始時間排好的所有行程
+  function orderedItems() {
+    const order = {};
+    state.sched.days.forEach(function (d, i) { order[d.key] = i; });
+    return state.sched.items.filter(function (it) { return it.day in order; })
+      .map(function (it, i) { return { it: it, d: order[it.day], i: i }; })
+      .sort(function (a, b) { return a.d - b.d || a.it.hour - b.it.hour || a.i - b.i; })
+      .map(function (x) { return x.it; });
+  }
+
+  // 下一個（或正在進行的）行程
+  function nextItem() {
+    const t = todayKeys();
+    return orderedItems().filter(function (it) { return it.day > t.key || (it.day === t.key && it.end > t.hour); })[0] || null;
+  }
+
+  function mapChip(it) {
+    return it.map ? '<a class="map" href="' + esc(it.map) + '" target="_blank" rel="noopener noreferrer">' + PIN_SVG + 'Google 地圖</a>' : '';
+  }
+
+  function renderNext(next) {
+    const box = $('#nextCard'), st = tripStatus();
+    if (st.phase === 'after') { box.hidden = true; return; }
+    box.hidden = false;
+    const k = next ? state.sched.days.findIndex(function (d) { return d.key === next.day; }) : 0;
+    let html = '<p class="next-day"><i></i><b>DAY ' + (st.phase === 'during' ? st.day + 1 : 1) + '</b>'
+      + (st.phase === 'during' ? '旅程進行中，第 ' + (st.day + 1) + ' 天' : '出發前，還有 ' + st.left + ' 天') + '</p>'
+      + '<p class="next-label">下一行程</p>';
+    if (!next) html += '<p class="next-empty">後面還沒有排行程，點下面的「空檔」排一個。</p>';
+    else {
+      html += '<div class="next-row"><b>' + hhmm(next.hour) + '</b><span>' + esc(next.text) + '</span></div>'
+        + '<p class="next-by">' + esc(dayLabel(state.sched.days[k])) + ' ' + hhmm(next.hour) + '–' + hhmm(next.end) + '<span>' + esc(next.nick) + '</span>' + mapChip(next) + '</p>';
+    }
+    box.innerHTML = html;
+  }
+
+  // 一天的時刻表：行程依時間排，中間沒人排的整點收成「空檔」列（點時間就能排）
+  function dayTableHtml(day, nextId) {
+    const t = todayKeys();
+    const r = activeRange();
+    const lo = r ? Math.max(r.from, day.from) : day.from;
+    const hi = r ? Math.min(r.to, day.to) : day.to;
+    if (lo >= hi) {
+      return '<p class="range-empty">這一天在 ' + hhmm(r.from) + '–' + hhmm(r.to) + ' 沒有可以排的時間（這天是 ' + hhmm(day.from) + '–' + hhmm(day.to) + '）。<br>'
+        + '<button type="button" class="link-btn" data-range-clear>看全部</button></p>';
+    }
+    const items = orderedItems().filter(function (it) { return it.day === day.key && it.hour < hi && it.end > lo; });
+    const today = t.key === day.key;
+    let rows = '', free = [];
+    const flush = function () {
+      if (!free.length) return;
+      rows += '<li class="gap"><span class="gap-label">空檔</span><div class="gap-hours">' + free.map(function (h) {
+        return '<button type="button" class="slot-add' + (today && t.hour === h ? ' is-now' : '') + '" data-add data-day="' + esc(day.key) + '" data-hour="' + h + '" aria-label="在 ' + hhmm(h) + ' 排行程">' + hhmm(h) + '</button>';
+      }).join('') + '</div></li>';
+      free = [];
+    };
+    for (let h = lo; h < hi; h++) {
+      if (!items.some(function (it) { return it.hour <= h && h < it.end; })) { free.push(h); continue; }
+      flush();
+      items.filter(function (it) { return Math.max(it.hour, lo) === h; }).forEach(function (it) {
+        rows += entryHtml(it, today && it.hour <= t.hour && t.hour < it.end, it.id === nextId);
+      });
+    }
+    flush();
+    return '<div class="tt-head"><span>時刻</span><span>行程</span></div><ul class="tt">' + rows + '</ul>';
+  }
+
+  function renderSchedule(play) {
+    const s = state.sched;
+    if (!s) return;
+    state.schedRendered = true;
+    state.schedDirty = false;
+    const t = todayKeys();
+    state.nowKey = t.key + ' ' + t.hour;
+    renderSign();
+    renderRangeBar();
+    const next = nextItem();
+    renderNext(next);
+    $('#planBadge').textContent = s.days.length;
+    $('#planCount').textContent = '共 ' + s.days.length + ' 天';
+    const place = placeParts();
+    const html = s.days.map(function (d, i) {
+      const open = state.dayOpen && i === state.day;
+      const title = s.days.length === 1 ? '出遊日' : i === 0 ? '入住日' : i === s.days.length - 1 ? '退房日' : '整天玩';
+      let body = '';
+      if (open) {
+        let firstFree = d.from;
+        while (firstFree < d.to - 1 && s.items.some(function (it) { return it.day === d.key && it.hour <= firstFree && firstFree < it.end; })) firstFree++;
+        body = '<div class="stage-body">'
+          + '<p class="stage-stay">' + (i < s.days.length - 1 ? '今晚住<b>' + esc(place.full || '民宿') + '</b>' : '今天退房<b>記得整理好再走</b>') + '</p>'
+          + dayTableHtml(d, next && next.id)
+          + '<button type="button" class="tt-add" data-add data-day="' + esc(d.key) + '" data-hour="' + firstFree + '">＋ 新增行程</button>'
+          + '</div>';
+      }
+      return '<li class="stage' + (open ? ' open' : '') + '" data-i="' + i + '" data-day="' + esc(d.key) + '" style="--i:' + i + ';--bar:' + STAGE_BARS[i % STAGE_BARS.length] + '">'
+        + '<button type="button" class="stage-head" data-stage="' + i + '" aria-expanded="' + open + '">'
+        + '<span class="stage-no">STAGE ' + pad2(i + 1) + '</span><span class="stage-title">' + title + '</span>'
+        + '<span class="stage-date">' + esc(dayLabel(d)) + '</span><span class="stage-arrow" aria-hidden="true">' + (open ? '▼' : '▶') + '</span></button>'
+        + body + '</li>';
+    }).join('');
+    const tl = $('#tl');
+    tl.classList.toggle('play', !!play && !REDUCE);
+    tl.innerHTML = html;
+  }
+
+  function entryHtml(it, isNow, isNext) {
+    const mine = it.id && state.mineSched[it.id];
+    return '<li class="entry' + (it.fixed ? ' fixed' : '') + (mine ? ' mine' : '') + (isNow ? ' is-now' : '') + (isNext ? ' is-next' : '') + (state.schedFresh[it.id] ? ' is-new' : '') + '" data-hour="' + it.hour + '" data-end="' + it.end + '">'
+      + '<div class="tt-time"><b>' + hhmm(it.hour) + '</b>' + (it.end - it.hour > 1 ? '<small class="span">–' + hhmm(it.end) + '</small>' : '') + (isNow ? '<em>現在</em>' : '') + '</div>'
+      + '<div><p class="what">' + esc(it.text) + '</p><p class="e-meta"><span class="who">' + esc(it.nick) + '</span>' + mapChip(it) + '</p></div>'
+      + (mine ? '<button type="button" class="edit" data-edit="' + esc(it.id) + '" aria-label="編輯「' + esc(it.text) + '」">編輯</button>' : '<span></span>')
+      + '</li>';
+  }
+
+  /* ── 只看某個時段（每天通用，記在這台裝置上） ── */
+
+  function schedBounds() {
+    const days = state.sched.days;
+    return { lo: Math.min.apply(null, days.map(function (d) { return d.from; })), hi: Math.max.apply(null, days.map(function (d) { return d.to; })) };
+  }
+
+  // 有選了、而且不是「全部」才算啟用
+  function activeRange() {
+    const r = state.range;
+    if (!r || !state.sched) return null;
+    const b = schedBounds();
+    const from = Math.max(b.lo, Math.min(b.hi - 1, Number(r.from)));
+    const to = Math.max(from + 1, Math.min(b.hi, Number(r.to)));
+    return from === b.lo && to === b.hi ? null : { from: from, to: to };
+  }
+
+  function renderRangeBar() {
+    const b = schedBounds();
+    const r = activeRange() || { from: b.lo, to: b.hi };
+    const key = b.lo + '-' + b.hi;
+    const f = $('#rgFrom'), t = $('#rgTo');
+    if (f.dataset.key !== key) {
+      let a = '', z = '';
+      for (let h = b.lo; h < b.hi; h++) a += '<option value="' + h + '">' + pad2(h) + ':00</option>';
+      for (let h = b.lo + 1; h <= b.hi; h++) z += '<option value="' + h + '">' + pad2(h) + ':00</option>';
+      f.innerHTML = a; t.innerHTML = z; f.dataset.key = key;
+    }
+    f.value = String(r.from);
+    t.value = String(r.to);
+    $('#rgClear').hidden = !activeRange();
+  }
+
+  function setRange(from, to) {
+    const b = schedBounds();
+    if (from === b.lo && to === b.hi) { state.range = null; store.remove('gift-sched-range'); }
+    else { state.range = { from: from, to: to }; store.set('gift-sched-range', state.range); }
+    renderSchedule(false);
+  }
+
+  function onRangeChange(which) {
+    const b = schedBounds();
+    let from = Number($('#rgFrom').value), to = Number($('#rgTo').value);
+    if (which === 'from' && to <= from) to = Math.min(b.hi, from + 1);
+    if (which === 'to' && from >= to) from = Math.max(b.lo, to - 1);
+    setRange(from, to);
+  }
+
+  function selectDay(i) {
+    if (!state.sched || i < 0 || i >= state.sched.days.length) return;
+    state.dayChosen = true;
+    state.dayOpen = true;
+    const dir = i > state.day ? 1 : i < state.day ? -1 : 0;
+    state.day = i;
+    renderSchedule(false);
+    const pane = $('#dayPane');
+    if (dir && !REDUCE) {                                    // 內容依切換方向左右滑入
+      const c = dir > 0 ? 'enter-r' : 'enter-l';
+      pane.classList.add(c);
+      setTimeout(function () { pane.classList.remove(c); }, 450);
+    }
+  }
+
+  // 整點一過就重畫，「現在」和「下一行程」才會跟著走
+  function markNow() {
+    if (!state.sched || state.page !== 'schedule' || state.dlgOpen) return;
+    const t = todayKeys();
+    if (state.nowKey !== t.key + ' ' + t.hour) renderSchedule(false);
+  }
+
+  /* ── 「排行程」小視窗 ── */
+
+  function dayByKey(dayKey) {
+    return state.sched.days.filter(function (d) { return d.key === dayKey; })[0] || state.sched.days[0];
+  }
+
+  // 開始：這天的每個整點；結束：開始之後的整點，最晚到這天排到的時間
+  function fillTimes(dayKey, start, end) {
+    const day = dayByKey(dayKey);
+    let html = '';
+    for (let h = day.from; h < day.to; h++) html += '<option value="' + h + '">' + pad2(h) + ':00</option>';
+    $('#sfStart').innerHTML = html;
+    const st = start >= day.from && start < day.to ? start : day.from;
+    $('#sfStart').value = String(st);
+    fillEnds(day, st, end);
+  }
+
+  function fillEnds(day, start, want) {
+    let html = '';
+    for (let e = start + 1; e <= day.to; e++) html += '<option value="' + e + '">' + pad2(e) + ':00</option>';
+    $('#sfEnd').innerHTML = html;
+    $('#sfEnd').value = String(want > start && want <= day.to ? want : start + 1);
+  }
+
+  function openSched(opts) {
+    const s = state.sched;
+    if (!s) return;
+    state.dlg = opts;
+    state.dlgOpen = true;
+    const tz = state.board && state.board.event.tz;
+    $('#sfDay').innerHTML = s.days.map(function (d) { return '<option value="' + esc(d.key) + '">' + esc(dayText(d.dateMs, tz)) + '</option>'; }).join('');
+    $('#sfDay').value = opts.day;
+    const it = opts.item;
+    fillTimes(opts.day, opts.hour, it ? it.end : opts.hour + 1);
+    $('#sfNick').value = it ? it.nick : String(store.get('gift-sched-nick', '') || store.get('gift-nick', '') || '');
+    $('#sfText').value = it ? it.text : '';
+    $('#sfMap').value = it ? it.map : '';
+    $('#sfTitle').textContent = it ? '改我的行程' : '排行程';
+    $('#sfSave').textContent = it ? '儲存' : '排進去';
+    const del = $('#sfDelete');
+    del.hidden = !it;
+    del.classList.remove('armed');
+    del.textContent = '刪除';
+    $('#sfMsg').hidden = true;
+    $('#schedSheet').hidden = false;
+    setTimeout(function () { (($('#sfNick').value) ? $('#sfText') : $('#sfNick')).focus(); }, 40);
+  }
+
+  function closeSched() {
+    $('#schedSheet').hidden = true;
+    state.dlgOpen = false;
+    state.dlg = null;
+    if (state.schedDirty && state.page === 'schedule') renderSchedule(false);
+  }
+
+  function schedError(msg) { const el = $('#sfMsg'); el.textContent = msg; el.hidden = false; }
+
+  function saveSched(e) {
+    e.preventDefault();
+    if (state.schedBusy || !state.dlg) return;
+    const d = { nick: $('#sfNick').value.trim(), day: $('#sfDay').value, hour: Number($('#sfStart').value), end: Number($('#sfEnd').value),
+                text: $('#sfText').value.trim(), map: $('#sfMap').value.trim(), website: $('#sfWebsite').value };
+    if (!d.nick) { schedError('先填暱稱，大家才知道是誰排的。'); $('#sfNick').focus(); return; }
+    if (!d.text) { schedError('寫下要做什麼，例如「去全聯買烤肉食材」。'); $('#sfText').focus(); return; }
+    if (!(d.end > d.hour)) { schedError('結束時間要晚於開始時間。'); $('#sfEnd').focus(); return; }
+    if (!parseMap(d.map).ok) { schedError(MAP_ERROR); $('#sfMap').focus(); return; }
+    const editId = state.dlg.item && state.dlg.item.id;
+    state.schedBusy = true;
+    $('#sfSave').disabled = true;
+    $('#sfMsg').hidden = true;
+    (editId ? api.schedUpdate(Object.assign({ id: editId, token: state.mineSched[editId] }, d)) : api.schedAdd(d))
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '沒有存到，請再試一次。');
+        if (!editId) {
+          state.mineSched[res.id] = res.token;
+          store.set('gift-sched-mine', state.mineSched);
+          state.schedFresh[res.id] = true;
+          setTimeout(function () { delete state.schedFresh[res.id]; }, 4000);
+        }
+        store.set('gift-sched-nick', d.nick);
+        state.dlgOpen = false;
+        state.dlg = null;
+        $('#schedSheet').hidden = true;
+        const idx = res.schedule.days.findIndex(function (x) { return x.key === d.day; });
+        applySchedule(res.schedule);
+        if (idx >= 0) { state.dayChosen = true; state.day = idx; state.dayOpen = true; }
+        renderSchedule(false);
+        toast(editId ? '改好了' : '排進去了：' + pad2(d.hour) + ':00' + (d.end - d.hour > 1 ? '–' + pad2(d.end) + ':00' : ''));
+      })
+      .catch(function (err) { schedError(err instanceof UserError ? err.message : '沒有存到（' + errText(err) + '），檢查網路後再試一次。'); })
+      .then(function () { state.schedBusy = false; $('#sfSave').disabled = false; });
+  }
+
+  function deleteSched() {
+    const del = $('#sfDelete');
+    const it = state.dlg && state.dlg.item;
+    if (!it || state.schedBusy) return;
+    if (!del.classList.contains('armed')) {                  // 第一下先確認，4 秒內再按才真的刪
+      del.classList.add('armed'); del.textContent = '確定刪除？';
+      clearTimeout(del._t);
+      del._t = setTimeout(function () { del.classList.remove('armed'); del.textContent = '刪除'; }, 4000);
+      return;
+    }
+    state.schedBusy = true;
+    api.schedDelete({ id: it.id, token: state.mineSched[it.id] })
+      .then(function (res) {
+        if (!res || !res.ok) throw new UserError((res && res.error) || '刪除失敗，請再試一次。');
+        delete state.mineSched[it.id];
+        store.set('gift-sched-mine', state.mineSched);
+        state.dlgOpen = false; state.dlg = null;
+        $('#schedSheet').hidden = true;
+        applySchedule(res.schedule);
+        renderSchedule(false);
+        toast('已刪除');
+      })
+      .catch(function (err) {
+        if (err instanceof UserError && /不在行程上/.test(err.message)) { delete state.mineSched[it.id]; store.set('gift-sched-mine', state.mineSched); refreshSchedule(); }
+        schedError(err instanceof UserError ? err.message : '刪除失敗（' + errText(err) + '）');
+      })
+      .then(function () { state.schedBusy = false; });
+  }
+
+  function init() {
+    initFx();
+    $('#ctaStart').addEventListener('click', function () {
+      const target = state.page === 'schedule' ? $('#tl') : wantedNames().length ? $('#wanted') : $('main .card');
+      if (target) target.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    });
+    $$('#pageSeg [data-page]').forEach(function (btn) {
+      btn.addEventListener('click', function () { showPage(btn.dataset.page); });
+    });
+    $('#signPrev').addEventListener('click', function () { selectDay(state.day - 1); });
+    $('#signNext').addEventListener('click', function () { selectDay(state.day + 1); });
+    $('#tl').addEventListener('click', function (e) {
+      const add = e.target.closest('[data-add]');
+      if (e.target.closest('[data-range-clear]')) { setRange(schedBounds().lo, schedBounds().hi); return; }
+      if (add) { openSched({ day: add.dataset.day, hour: Number(add.dataset.hour), item: null }); return; }
+      const head = e.target.closest('[data-stage]');
+      if (head) {                                            // 點日期列：展開那一天；再點一次收起來
+        const i = Number(head.dataset.stage);
+        if (i === state.day && state.dayOpen) { state.dayOpen = false; renderSchedule(false); }
+        else selectDay(i);
+        return;
+      }
+      const ed = e.target.closest('[data-edit]');
+      if (ed && state.sched) {
+        const it = state.sched.items.find(function (x) { return x.id === ed.dataset.edit; });
+        if (it) openSched({ day: it.day, hour: it.hour, item: it });
+      }
+    });
+    $('#schedForm').addEventListener('submit', saveSched);
+    $$('#sfNick, #sfText, #sfDay, #sfStart, #sfEnd, #sfMap').forEach(function (el) { el.addEventListener('input', function () { $('#sfMsg').hidden = true; }); });
+    $('#sfCancel').addEventListener('click', closeSched);
+    $('#sfDelete').addEventListener('click', deleteSched);
+    $('#sfDay').addEventListener('change', function () { fillTimes($('#sfDay').value, Number($('#sfStart').value), Number($('#sfEnd').value)); });
+    $('#sfStart').addEventListener('change', function () { fillEnds(dayByKey($('#sfDay').value), Number($('#sfStart').value), Number($('#sfEnd').value)); });
+    $('#rgFrom').addEventListener('change', function () { onRangeChange('from'); });
+    $('#rgTo').addEventListener('change', function () { onRangeChange('to'); });
+    $('#rgClear').addEventListener('click', function () { const b = schedBounds(); setRange(b.lo, b.hi); });
+    $('#schedSheet').addEventListener('click', function (e) { if (e.target.id === 'schedSheet') closeSched(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#schedSheet').hidden) closeSched(); });
+    $('#schedRefresh').addEventListener('click', function () { refreshSchedule(); });
+    $('#doneAssign').addEventListener('click', function () {
+      state.pinDone = false; state.editing = false; renderView(); fetchAssignment(true);
+    });
+    window.addEventListener('resize', function () { placeThumb($('#pageSeg'), true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeThumb($('#pageSeg'), true); });
+    setTimeout(function () { document.body.classList.add('intro-done'); }, 3800);
+    $('#form').addEventListener('submit', onSubmit);
+    $$('#nick, #h1, #h2, #h3').forEach(function (el) { el.addEventListener('input', hideMsg); });
+
+    // 注音鍵盤：手機的注音輸入法很難只打出單個符號而不選字，所以用點的
+    const puzzle = $('#puzzle');
+    const press = function (ch) {
+      puzzle.value = tidyBopo(puzzle.value + ch);
+      hideMsg();
+    };
+    $('#bopoPad').innerHTML = Array.from(BOPOMOFO).map(function (ch) {
+      return '<button type="button" class="bopo-key" data-bopo="' + ch + '">' + ch + '</button>';
+    }).join('');
+    $('#bopoPad').addEventListener('click', function (e) {
+      const key = e.target.closest('[data-bopo]');
+      if (key) press(key.dataset.bopo);
+    });
+    $('#bopoDel').addEventListener('click', function () {
+      puzzle.value = Array.from(puzzle.value).slice(0, -1).join('');
+      hideMsg();
+    });
+    // 有注音鍵盤的人直接打、或貼上，也要能用：一律過濾成純注音
+    puzzle.addEventListener('input', function () {
+      const tidy = tidyBopo(puzzle.value);
+      if (puzzle.value !== tidy) puzzle.value = tidy;
+      hideMsg();
+    });
+    $$('[data-recall]').forEach(function (btn) {
+      btn.addEventListener('click', function () { recall($('.code-input', btn.parentNode), false); });
+    });
+    $$('.code-input').forEach(function (el) {
+      el.addEventListener('input', function () { el.value = tidyCode(el.value); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); recall(el); }
+      });
+    });
+    $('#wantedGo').addEventListener('click', function () {
+      state.editing = false; state.pinDone = false;
+      if (state.code) { toast('這台裝置已經填過一份了，要填自己的請先按「我要填自己的一份」'); }
+      renderView();
+      const t = $('main .card');
+      if (t) t.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    });
+    $('#nickPicks').addEventListener('click', function (e) {
+      const pick = e.target.closest('[data-pick]');
+      if (!pick) return;
+      $('#nick').value = pick.dataset.pick;
+      hideMsg();
+      renderPicks();
+    });
+    $('#nick').addEventListener('input', function () { if (!$('#nickPicks').hidden) renderPicks(); });
+    $('#goEdit').addEventListener('click', function () {
+      $('#recallCode').value = state.code;
+      recall($('#recallCode'), true);
+    });
+    $('#doneEdit').addEventListener('click', function () {
+      $('#recallCode').value = state.code;
+      recall($('#recallCode'), true);
+    });
+    $('#copyCode').addEventListener('click', function () { copy(state.code); });
+    $('#doneCopy').addEventListener('click', function () { copy(state.code); });
+    // 兩個人共用一支手機時，第二個人要能回到空白表單
+    $('#notMe').addEventListener('click', function () {
+      state.code = '';
+      state.editing = false;
+      state.pinDone = false;
+      state.assign = null;
+      store.remove('gift-code');
+      store.remove('gift-nick');
+      ['#nick', '#puzzle', '#h1', '#h2', '#h3'].forEach(function (sel) { $(sel).value = ''; });
+      hideMsg();
+      renderView();
+      toast('好，這是一份全新的清單');
+    });
+
+    if (api.mode === 'demo') {
+      $('#demoBar').hidden = false;
+      $('#formFoot').textContent = '預覽模式：內容只存在這個瀏覽器';
+      $('#demoReset').addEventListener('click', function () {
+        store.remove('gift-demo');
+        store.remove('gift-code');
+        store.remove('gift-sched-mine');
+        location.reload();
+      });
+    }
+
+    const boot = readBoot();
+    if (boot && boot.ok) { applyBoard(boot); if (boot.schedule) applySchedule(boot.schedule); }
+    else if (boot && boot.ok === false) showFatal(boot.error || '讀取時發生錯誤。');
+    else if (api.mode === 'demo') { applyBoard(api.initial()); applySchedule(api.initialSchedule()); }
+    else {
+      api.board()
+        .then(function (b) {
+          if (!b || !b.ok) throw new UserError((b && b.error) || '讀取失敗');
+          applyBoard(b);
+          return refreshSchedule();
+        })
+        .catch(function (err) {
+          showFatal(err instanceof UserError ? err.message : '連不上表單（' + errText(err) + '），請確認網路後重新整理。');
+        });
+    }
+
+    // 從哪一頁開始：分享「…#schedule」或「…?page=schedule」就直接開行程頁
+    const wantSchedule = (boot && boot.page === 'schedule') || /(^|[?&#])(page=)?schedule\b/.test(location.search + location.hash);
+    showPage(wantSchedule ? 'schedule' : 'puzzle', { instant: true });
+
+    // 之後每 60 秒自己更新一次；每秒更新倒數
+    function refreshBoard() {
+      return api.board().then(function (b) { if (b && b.ok) { if (b.serverTime) state.skew = b.serverTime - Date.now(); applyBoard(b); } }).catch(function () { /* 下一輪再試 */ });
+    }
+    setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      refreshBoard();
+      if (state.page === 'schedule' && !state.dlgOpen) refreshSchedule();
+    }, 60000);
+    let ticks = 0;
+    setInterval(function () {
+      ticks++;
+      tickCountdown();
+      const b = state.board;
+      if (!b) return;
+      const key = closedReason() + '|' + wantedNames().join(',');
+      if (key !== state.closedKey) { state.closedKey = key; renderView(); renderWanted(); renderProgress(); renderPairs(); updateCta(); }   // 截止時間到了：表單關起來，或是貼出通緝
+      const ev = b.event;
+      if (b.drawn && !b.revealed && ev.revealMs !== null && ev.revealMs !== undefined && now() >= ev.revealMs && Date.now() - state.revealTried > 10000) {
+        state.revealTried = Date.now();                    // 公布時間到了：去拿完整配對清單
+        refreshBoard();
+      }
+      if (!b.drawn && ev.deadlineMs && now() > ev.deadlineMs && b.count >= 2 && !(rosterOf(b).length && b.missing.length) && Date.now() - state.drawTried > 8000) {
+        state.drawTried = Date.now();                      // 填寫截止了、還沒抽：問一下伺服器（伺服器會在這時候自動抽）
+        refreshBoard();
+      }
+      if (ticks % 30 === 0) markNow();
+    }, 1000);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
