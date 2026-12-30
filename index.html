@@ -405,6 +405,20 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: 2px solid va
 .puzzle-locked .bopo-show { opacity: .7; }
 
 .pairs { padding-block: 0 26px; animation: rise-card .8s var(--ease-out) 2.3s both; }
+.stage-now { display: grid; align-content: center; gap: 2px; min-height: 142px; margin: 14px 0 12px; padding: 18px 14px; border: 2px solid #1d1544; border-radius: 18px; background: var(--snow); color: #1d1544; text-align: center; box-shadow: 0 14px 26px -18px rgba(0, 0, 0, .8); }
+.stage-now small { color: #6d669a; font-size: 13px; font-weight: 700; letter-spacing: .4em; text-indent: .4em; }
+.stage-name { font: 700 clamp(40px, 13vw, 60px)/1.25 var(--display); letter-spacing: .08em; text-indent: .08em; -webkit-text-stroke: .6px #1d1544; overflow-wrap: anywhere; }
+.stage-now.idle .stage-name { color: #9a93c4; -webkit-text-stroke: 0; font-size: clamp(26px, 8vw, 34px); letter-spacing: .04em; }
+.stage-now.spin .stage-name { opacity: .5; filter: blur(.7px); }
+.stage-now.land .stage-name { animation: stage-pop .6s var(--ease-out) both; }
+@keyframes stage-pop { 0% { transform: scale(.55); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+.stage-left { margin: 0 0 12px; color: var(--muted); font-size: 14px; text-align: center; }
+.stage-done { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: st; }
+.stage-done li { counter-increment: st; padding: 5px 13px 5px 6px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: 15px; }
+.stage-done li::before { content: counter(st); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 7px; border-radius: 50%; background: var(--gold); color: #1d1544; font: 800 12px/1 var(--mono); }
+.stage-done li.cur { border-color: var(--gold); background: rgba(245, 202, 124, .18); font-weight: 700; }
+.stage-foot { margin: 14px 0 0; color: var(--faint); font-size: 13px; line-height: 1.7; }
+.stage-foot .link-btn.armed { color: var(--gold); }
 .pairs-card { padding: 22px 18px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, rgba(43, 35, 100, .6), rgba(31, 26, 77, .6)); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
 .sec-title { color: var(--gold); font-size: 24px; line-height: 1.25; }
@@ -500,6 +514,42 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: 2px solid va
 .next-row span { min-width: 0; overflow-wrap: anywhere; line-height: 1.55; }
 .next-by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 10px 0 0; color: var(--ink-soft); font-size: 13px; }
 .next-empty { margin: 8px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.navcard { margin-top: 14px; padding: 15px 16px 16px; border: 2px solid var(--ink); border-radius: 18px; background: var(--snow); color: var(--ink); box-shadow: 0 14px 26px -18px rgba(0, 0, 0, .8); }
+.navcard-head { display: flex; align-items: center; gap: 10px; margin: 0; }
+.navcard-head .nc-pin { display: grid; flex: none; width: 36px; height: 36px; place-items: center; border: 2px solid var(--ink); border-radius: 10px; background: var(--gold); }
+.navcard-head h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: .1em; }
+.navcard-head p { margin: 1px 0 0; color: var(--ink-soft); font: 10.5px/1.4 var(--mono); letter-spacing: .14em; }
+.nav-go { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin-top: 13px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 14px; background: #1f6b4f; color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .08em; text-decoration: none; box-shadow: 0 4px 0 var(--ink); }
+.nav-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.nav-go:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.nav-addr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 13px 0 0; padding: 10px 12px; border-radius: 10px; background: #e7e4fb; }
+.nav-addr b { flex: 1 1 auto; min-width: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.nav-addr .link-btn { flex: none; color: #5b3fd0; font-size: 14px; font-weight: 700; }
+.nav-warn { display: flex; gap: 8px; margin: 10px 0 0; padding: 10px 12px; border: 2px dashed #c93a52; border-radius: 10px; background: #fff0f2; color: #8c1f33; font-size: 14px; font-weight: 700; line-height: 1.65; }
+.nav-warn span { flex: none; }
+.rules-card { margin-top: 14px; padding: 15px 16px 14px; border: 2px solid var(--ink); border-radius: 18px; background: #e7f4ec; color: var(--ink); }
+.rules-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: .1em; }
+.rules-card p { margin: 0; font-size: 14.5px; line-height: 1.7; }
+.rules-card .rules-alt { margin-top: 10px; text-align: center; font-size: 14px; }
+.rules-card a { color: #1f6b4f; font-weight: 700; }
+button.nav-go { width: 100%; font-family: inherit; cursor: pointer; }
+.rules-view { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: rgba(12, 8, 44, .96); }
+.rules-view[hidden] { display: none; }
+.rules-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #342c6b; color: var(--snow); }
+.rules-bar b { flex: 1; font-size: 16px; letter-spacing: .08em; }
+.rules-bar a { color: var(--gold); font-size: 14px; font-weight: 700; }
+.rules-bar button { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--snow); border-radius: 10px; background: none; color: var(--snow); font: 700 14px/1 var(--body); cursor: pointer; }
+.rules-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 10px 30px; }
+.rules-scroll img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; background: #fff; border-radius: 6px; }
+.rules-scroll p { margin: 14px 0; color: var(--muted); font-size: 14px; text-align: center; }
+.remind { margin-top: 14px; padding: 15px 16px 14px; border: 2px solid var(--ink); border-radius: 18px; background: #fff7e3; color: var(--ink); }
+.remind h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: .1em; }
+.remind ul { margin: 0; padding: 0; list-style: none; }
+.remind li { position: relative; padding: 7px 0 7px 22px; border-top: 1px dashed #d8c9a0; font-size: 15px; line-height: 1.65; }
+.remind li:first-child { border-top: 0; }
+.remind li::before { content: "•"; position: absolute; left: 6px; color: #b36a00; font-weight: 800; }
+.remind li b { padding: 1px 7px; border-radius: 6px; background: var(--gold); font-family: var(--mono); }
+.remind .rm-note { color: var(--ink-soft); font-size: 13.5px; }
 .plan-head { display: flex; align-items: center; gap: 12px; margin: 22px 0 10px; }
 .plan-badge { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border: 2px solid var(--snow); border-radius: 10px; background: #342c6b; color: var(--snow); font: 800 19px/1 var(--mono); }
 .plan-head h3 { margin: 0; color: var(--snow); font-size: 20px; font-weight: 700; letter-spacing: .1em; }
@@ -917,6 +967,23 @@ select option { background: var(--field); color: var(--text); }
   </div>
 </main>
 
+<section class="pairs wrap" id="stageBox" aria-labelledby="stageTitle" hidden>
+  <div class="pairs-card">
+    <div class="sec-head">
+      <h2 class="sec-title" id="stageTitle">🎤 上台抽人</h2>
+      <p class="sec-sub" id="stageSub"></p>
+    </div>
+    <div class="stage-now idle" id="stageNow" aria-live="polite"><small id="stageKicker">交換禮物</small><div class="stage-name" id="stageName">按下面的按鈕，抽誰先上台</div></div>
+    <p class="stage-left" id="stageLeft"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-go" id="stageDraw">抽下一位上台</button>
+      <button type="button" class="btn btn-ghost" id="stageUndo">退回上一位</button>
+    </div>
+    <ol class="stage-done" id="stageDone" aria-label="已上台的順序"></ol>
+    <p class="stage-foot">順序只記在這支手機／這台電腦上，拿一台來主持就好。<button type="button" class="link-btn" id="stageReset">全部重來</button></p>
+  </div>
+</section>
+
 <section class="pairs wrap" id="pairsBox" aria-labelledby="pairsTitle">
   <div class="pairs-card">
     <div class="sec-head">
@@ -948,6 +1015,32 @@ select option { background: var(--field); color: var(--text); }
         <button type="button" id="signNext" disabled>▶</button>
       </div>
     </div>
+    <section class="navcard" aria-labelledby="navTitle">
+      <div class="navcard-head">
+        <span class="nc-pin" aria-hidden="true">📍</span>
+        <div><h3 id="navTitle">導航定位</h3><p>NAVIGATION</p></div>
+      </div>
+      <a class="nav-go" id="navGo" href="https://maps.app.goo.gl/4uAPQyGa4MAVKNXc8" target="_blank" rel="noopener noreferrer">用 Google 地圖導航 ➜</a>
+      <p class="nav-addr"><b id="navAddr">苗栗縣苑裡鎮苗43鄉道120號</b><button type="button" class="link-btn" id="navCopy">複製地址</button></p>
+      <p class="nav-warn" role="note"><span aria-hidden="true">⚠️</span><span>注意：這個地址<u>不是住宿地的地址</u>，只是一個好定位的地方。</span></p>
+    </section>
+    <section class="remind" aria-labelledby="remindTitle">
+      <h3 id="remindTitle">🔔 溫馨提醒</h3>
+      <ul>
+        <li>入住時間下午 <b>15:00</b> 後</li>
+        <li>你住的屋子編號是 <b>C3a</b>（不要拿錯喔）</li>
+        <li>進入社區後，請協助關上電動門，謝謝！</li>
+        <li>牙刷、牙膏、毛巾請自備</li>
+        <li>大門口有 Wi-Fi：<b>CHT7788</b></li>
+        <li class="rm-note">信箱密碼和 Wi-Fi 密碼不放在公開網頁，請看民宿須知，或問主揪。</li>
+      </ul>
+    </section>
+    <section class="rules-card" aria-labelledby="rulesTitle">
+      <h3 id="rulesTitle">📄 訂房須知</h3>
+      <p>房東給的須知：購物、開車導航、取鑰匙、噪音、廚餘、退房…（信箱密碼和 Wi-Fi 密碼已經遮掉，要的話問主揪）</p>
+      <button type="button" class="nav-go" id="rulesOpen">在這裡預覽</button>
+      <p class="rules-alt"><a id="rulesPdf" href="https://subversiveshue-cell.github.io/gift/house-rules.pdf" target="_blank" rel="noopener noreferrer">用 PDF 開啟 / 下載 ↗</a></p>
+    </section>
     <div class="next-card" id="nextCard" hidden></div>
     <div class="plan-head">
       <span class="plan-badge" id="planBadge" aria-hidden="true">3</span>
@@ -968,6 +1061,15 @@ select option { background: var(--field); color: var(--text); }
   <footer class="foot wrap">
     時間以整點為單位，例如 15:00–17:00。自己排的可以改、可以刪（要用排的時候那支手機或瀏覽器）。<br>「主揪提醒」是民宿須知裡的重點，不能改。
   </footer>
+</div>
+
+<div class="rules-view" id="rulesView" role="dialog" aria-modal="true" aria-label="訂房須知預覽" hidden>
+  <div class="rules-bar">
+    <b>📄 訂房須知</b>
+    <a href="https://subversiveshue-cell.github.io/gift/house-rules.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+    <button type="button" id="rulesClose">關閉 ✕</button>
+  </div>
+  <div class="rules-scroll" id="rulesScroll"></div>
 </div>
 
 <div class="sheet" id="schedSheet" role="dialog" aria-modal="true" aria-labelledby="sfTitle" hidden>
@@ -1651,8 +1753,8 @@ select option { background: var(--field); color: var(--text); }
       });
   }
 
-  function copy(text) {
-    const done = function () { toast('密碼複製好了：' + text); };
+  function copy(text, doneMsg) {
+    const done = function () { toast(doneMsg || '密碼複製好了：' + text); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallback(); });
     } else {
@@ -2127,7 +2229,140 @@ select option { background: var(--field); color: var(--text); }
     return dayText(ev.revealMs, ev.tz) + ' ' + timeText(ev.revealMs, ev.tz);
   }
 
+  /* ── 訂房須知預覽：圖片放在 GitHub Pages，打開時才載入 ───────── */
+  const RULES_BASE = 'https://subversiveshue-cell.github.io/gift/';
+  function openRules() {
+    const sc = $('#rulesScroll');
+    if (!sc.firstChild) {
+      sc.innerHTML = ['rules-a1.jpg', 'rules-a2.jpg'].map(function (f, i) {
+        return '<img src="' + RULES_BASE + f + '" alt="訂房須知 第 ' + (i ? '8–14' : '1–7') + ' 頁" loading="lazy">';
+      }).join('') + '<p>看完了。想存檔或轉傳，用上面的「PDF」。</p>';
+    }
+    $('#rulesView').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#rulesClose').focus();
+  }
+  function closeRules() {
+    $('#rulesView').hidden = true;
+    document.body.style.overflow = '';
+    $('#rulesOpen').focus();
+  }
+
+  /* ── 上台抽人：抽完籤後，隨機抽出下一位上台交換 ───────── */
+  const STAGE_KEY = 'gift-stage';
+  const stage = { spinning: false, timer: 0 };
+
+  function stagePool() {
+    const b = state.board;
+    if (!b || !b.drawn) return [];
+    const r = rosterOf(b);
+    return (r.length ? r : (b.names || [])).slice();
+  }
+
+  // 只留下還在名單上的人，而且每個人最多出現一次
+  function stageDone(pool) {
+    const saved = store.get(STAGE_KEY, null);
+    const list = saved && Array.isArray(saved.done) ? saved.done : [];
+    const seen = {};
+    return list.filter(function (n) { if (pool.indexOf(n) < 0 || seen[n]) return false; seen[n] = true; return true; });
+  }
+
+  function randBelow(n) {
+    if (window.crypto && crypto.getRandomValues) {
+      const lim = Math.floor(4294967296 / n) * n, buf = new Uint32Array(1);   // 拒絕取樣，避免餘數造成不公平
+      do { crypto.getRandomValues(buf); } while (buf[0] >= lim);
+      return buf[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function renderStage() {
+    const box = $('#stageBox');
+    const pool = stagePool();
+    box.hidden = !pool.length;
+    if (!pool.length) return;
+    const done = stageDone(pool), left = pool.filter(function (n) { return done.indexOf(n) < 0; });
+    const now = $('#stageNow');
+    if (!stage.spinning) {
+      now.classList.remove('spin');
+      if (done.length) {
+        now.classList.remove('idle');
+        $('#stageKicker').textContent = left.length ? '現在輪到' : '全部上台完了 🎉';
+        $('#stageName').textContent = done[done.length - 1];
+      } else {
+        now.classList.add('idle');
+        $('#stageKicker').textContent = '交換禮物';
+        $('#stageName').textContent = '按下面的按鈕，抽誰先上台';
+      }
+    }
+    $('#stageSub').textContent = '已上台 ' + done.length + ' / ' + pool.length;
+    $('#stageLeft').textContent = left.length ? '還沒上台：' + left.join('、') : '大家都上台過了，互相拍拍手吧。';
+    $('#stageDraw').disabled = stage.spinning || !left.length;
+    $('#stageDraw').textContent = !done.length ? '抽第一位上台' : (left.length ? '抽下一位上台' : '都抽完了');
+    $('#stageUndo').disabled = stage.spinning || !done.length;
+    $('#stageReset').hidden = !done.length;
+    $('#stageDone').innerHTML = done.map(function (n, i) { return '<li' + (i === done.length - 1 ? ' class="cur"' : '') + '>' + esc(n) + '</li>'; }).join('');
+  }
+
+  function stageDraw() {
+    if (stage.spinning) return;
+    const pool = stagePool(), done = stageDone(pool);
+    const left = pool.filter(function (n) { return done.indexOf(n) < 0; });
+    if (!left.length) return;
+    const pick = left[randBelow(left.length)];                 // 先決定是誰，下面的轉動只是演出
+    const commit = function () {
+      stage.spinning = false;
+      store.set(STAGE_KEY, { done: done.concat(pick) });
+      const now = $('#stageNow');
+      renderStage();
+      now.classList.remove('land'); void now.offsetWidth; now.classList.add('land');
+    };
+    if (REDUCE || left.length === 1) { commit(); return; }
+    stage.spinning = true;
+    const now = $('#stageNow');
+    now.classList.remove('idle', 'land'); now.classList.add('spin');
+    $('#stageKicker').textContent = '抽籤中…';
+    renderStage();
+    let step = 0, last = '';
+    const total = 16;                                          // 越轉越慢，最後停在抽中的人
+    (function tick() {
+      step++;
+      let nm = pick;
+      if (step < total) { do { nm = left[randBelow(left.length)]; } while (nm === last && left.length > 1); }
+      last = nm;
+      $('#stageName').textContent = nm;
+      if (step >= total) { commit(); return; }
+      stage.timer = setTimeout(tick, 60 + step * step * 1.1);
+    })();
+  }
+
+  function stageUndo() {
+    if (stage.spinning) return;
+    const pool = stagePool(), done = stageDone(pool);
+    if (!done.length) return;
+    done.pop();
+    store.set(STAGE_KEY, { done: done });
+    renderStage();
+    toast('退回上一位了，可以重新抽');
+  }
+
+  function stageReset() {
+    const btn = $('#stageReset');
+    if (!btn.classList.contains('armed')) {                    // 第一下先確認，4 秒內再按才真的清掉
+      btn.classList.add('armed'); btn.textContent = '再按一次，確定全部重來';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove('armed'); btn.textContent = '全部重來'; }, 4000);
+      return;
+    }
+    clearTimeout(btn._t);
+    btn.classList.remove('armed'); btn.textContent = '全部重來';
+    store.set(STAGE_KEY, { done: [] });
+    renderStage();
+    toast('上台順序清掉了');
+  }
+
   function renderPairs() {
+    renderStage();
     const b = state.board;
     if (!b) return;
     const box = $('#pairsBody');
@@ -2658,6 +2893,7 @@ select option { background: var(--field); color: var(--text); }
     $('#schedSheet').addEventListener('click', function (e) { if (e.target.id === 'schedSheet') closeSched(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#schedSheet').hidden) closeSched(); });
     $('#schedRefresh').addEventListener('click', function () { refreshSchedule(); });
+    $('#navCopy').addEventListener('click', function () { const a = $('#navAddr').textContent; copy(a, '地址複製好了：' + a + '（不是住宿地址）'); });
     $('#doneAssign').addEventListener('click', function () {
       state.pinDone = false; state.editing = false; renderView(); fetchAssignment(true);
     });
@@ -2722,6 +2958,13 @@ select option { background: var(--field); color: var(--text); }
       $('#recallCode').value = state.code;
       recall($('#recallCode'), true);
     });
+    $('#rulesOpen').addEventListener('click', openRules);
+    $('#rulesClose').addEventListener('click', closeRules);
+    $('#rulesView').addEventListener('click', function (e) { if (e.target === this || e.target.id === 'rulesScroll') closeRules(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#rulesView').hidden) closeRules(); });
+    $('#stageDraw').addEventListener('click', stageDraw);
+    $('#stageUndo').addEventListener('click', stageUndo);
+    $('#stageReset').addEventListener('click', stageReset);
     $('#copyCode').addEventListener('click', function () { copy(state.code); });
     $('#doneCopy').addEventListener('click', function () { copy(state.code); });
     // 兩個人共用一支手機時，第二個人要能回到空白表單
