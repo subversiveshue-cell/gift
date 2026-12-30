@@ -608,6 +608,11 @@ button.nav-go { width: 100%; font-family: inherit; cursor: pointer; }
 .tt-time small { display: block; color: var(--ink-soft); font: 11.5px/1.5 var(--mono); }
 .tt-time em { display: inline-block; margin-top: 3px; padding: 0 7px; border-radius: 999px; background: #1f6b4f; color: var(--snow); font: 800 10.5px/1.7 var(--body); font-style: normal; letter-spacing: .1em; }
 .entry .what { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.entry .w-t { display: block; font-weight: 800; }
+.entry .w-l { margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.entry .w-l li { position: relative; padding-left: 15px; line-height: 1.55; }
+.entry .w-l li + li { margin-top: 2px; }
+.entry .w-l li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #b36a00; }
 .entry .e-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 0; font-size: 12.5px; }
 .who { display: inline-block; padding: 1px 9px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--snow); color: var(--ink); font-weight: 800; white-space: nowrap; }
 .entry.fixed .who { border-color: #c93a52; background: #fde6ea; color: #a12840; }
@@ -1120,7 +1125,7 @@ select option { background: var(--field); color: var(--text); }
       <div class="field"><label class="field-label" for="sfEnd">結束</label><select id="sfEnd"></select></div>
     </div>
     <div class="field"><label class="field-label" for="sfNick">暱稱</label><input id="sfNick" type="text" maxlength="20" autocomplete="nickname" placeholder="大家認得出來的名字"></div>
-    <div class="field"><label class="field-label" for="sfText">要做什麼</label><textarea id="sfText" rows="3" maxlength="80" placeholder="例如：去全聯買烤肉食材和飲料"></textarea></div>
+    <div class="field"><label class="field-label" for="sfText">要做什麼</label><textarea id="sfText" rows="5" maxlength="120" placeholder="第一行是標題，前面可以放個 emoji 當圖示；下面每行寫一個重點。&#10;例如：&#10;🛒 去全聯採買&#10;烤肉食材&#10;飲料"></textarea></div>
     <div class="field"><label class="field-label" for="sfMap">Google 地圖連結（選填）</label><input id="sfMap" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="300" placeholder="在 Google 地圖按「分享」，把連結貼這裡"></div>
     <div class="hp" aria-hidden="true"><label for="sfWebsite">Website</label><input id="sfWebsite" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="msg msg-bad" id="sfMsg" role="alert" hidden></p>
@@ -2779,7 +2784,7 @@ select option { background: var(--field); color: var(--text); }
       + '<p class="next-label">下一行程</p>';
     if (!next) html += '<p class="next-empty">後面還沒有排行程，點下面的「空檔」排一個。</p>';
     else {
-      html += '<div class="next-row"><b>' + hhmm(next.hour) + '</b><span>' + esc(next.text) + '</span></div>'
+      html += '<div class="next-row"><b>' + hhmm(next.hour) + '</b><span>' + esc(String(next.text).split('\n')[0]) + '</span></div>'
         + '<p class="next-by">' + esc(dayLabel(state.sched.days[k])) + ' ' + hhmm(next.hour) + '–' + hhmm(next.end) + '<span>' + esc(next.nick) + '</span>' + mapChip(next) + '</p>';
     }
     box.innerHTML = html;
@@ -2854,13 +2859,22 @@ select option { background: var(--field); color: var(--text); }
     tl.innerHTML = html;
   }
 
+  // 行程文字：第一行是標題（開頭可放 emoji 當類別圖示），後面每一行是一個重點，顯示成條列
+  function whatHtml(text) {
+    const lines = String(text || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!lines.length) return '';
+    const head = '<span class="w-t">' + esc(lines[0]) + '</span>';
+    if (lines.length === 1) return head;
+    return head + '<ul class="w-l">' + lines.slice(1).map(function (l) { return '<li>' + esc(l.replace(/^[・•·]\s*/, '')) + '</li>'; }).join('') + '</ul>';
+  }
+
   function entryHtml(it, isNow, isNext) {
     const mine = it.id && state.mineSched[it.id];
     const canEdit = !!(mine || it.shared);                      // 自己排的，或是主揪排好、大家都能改的共用行程
     return '<li class="entry' + (it.fixed ? ' fixed' : '') + (mine ? ' mine' : '') + (it.shared && !mine ? ' shared' : '') + (isNow ? ' is-now' : '') + (isNext ? ' is-next' : '') + (state.schedFresh[it.id] ? ' is-new' : '') + '" data-hour="' + it.hour + '" data-end="' + it.end + '">'
       + '<div class="tt-time"><b>' + hhmm(it.hour) + '</b>' + (it.end - it.hour > 1 ? '<small class="span">–' + hhmm(it.end) + '</small>' : '') + (isNow ? '<em>現在</em>' : '') + '</div>'
-      + '<div><p class="what">' + esc(it.text) + '</p><p class="e-meta"><span class="who">' + esc(it.nick) + '</span>' + mapChip(it) + '</p></div>'
-      + (canEdit ? '<button type="button" class="edit" data-edit="' + esc(it.id) + '" aria-label="編輯「' + esc(it.text) + '」">編輯</button>' : '<span></span>')
+      + '<div><div class="what">' + whatHtml(it.text) + '</div><p class="e-meta"><span class="who">' + esc(it.nick) + '</span>' + mapChip(it) + '</p></div>'
+      + (canEdit ? '<button type="button" class="edit" data-edit="' + esc(it.id) + '" aria-label="編輯「' + esc(String(it.text).split('\n')[0]) + '」">編輯</button>' : '<span></span>')
       + '</li>';
   }
 
